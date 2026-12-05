@@ -1248,15 +1248,13 @@ details[open] .advanced-summary::before { transform: rotate(90deg); }
 /* ── Backdrop ── */
 .detail-backdrop {
   position: relative;
-  height: 200px;
+  /* Hauteur de la bannière : une seule source, --detail-hero-h (définie sur .detail-modal, finesse.css). */
+  height: var(--detail-hero-h, 380px);
   background: var(--bg-3);
   overflow: hidden;
   flex-shrink: 0;
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   transform: translateZ(0); /* force GPU layer — clips children on Safari/Chrome */
-}
-.detail-backdrop.has-backdrop {
-  height: 240px;
 }
 .detail-backdrop-gradient {
   position: absolute;
@@ -3681,8 +3679,6 @@ input, textarea, select { border-radius: 12px; }
   .backup-restore-count { padding: .65rem .35rem; }
 
   /* La fiche montre les actions plus tôt, sans masquer aucune information. */
-  .detail-backdrop { height: 158px; }
-  .detail-backdrop.has-backdrop { height: 178px; }
   .detail-backdrop-content { gap: .75rem; padding: .75rem 1rem; }
   .detail-poster,
   .detail-poster-placeholder { width: 62px; min-width: 62px; height: 92px; }

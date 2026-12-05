@@ -1,4 +1,8 @@
-# Vérification Kulturo 5.0.3
+# Journal de vérification Kulturo
+
+Une section par version ou correctif, de la plus ancienne à la plus récente. La première, ci-dessous, décrit la 5.0.3 ; la dernière couvre les finitions qui suivent la 5.1.6.
+
+## 5.0.3 — cache persistant TMDb/IGDB
 
 Base : 5.0.2 auditée. Ajout ciblé d’un cache persistant TMDb/IGDB, sans modification visuelle, de données personnelles ou des fonctions Supabase.
 
@@ -56,3 +60,11 @@ Le bloc « Mon mot » passe juste après le synopsis (avant les repères, crédi
 ## 5.1.2 — Commentaire en bulle
 
 Le champ privé « Mon mot » devient « Commentaire ». Il est déplacé en fin de fiche, entre le filet dégradé et l’historique de visionnage. Le texte s’affiche en italique dans une bulle discrète, avec une pointe subtile et des couleurs issues des variables d’accent de Kulturo. Le commentaire reste privé et continue d’utiliser la colonne `notes` existante : aucune migration SQL ni redéploiement Supabase requis.
+
+## Finitions après 5.1.6 (sans changement de version)
+
+- **Hauteur de la bannière :** une seule source, `--detail-hero-h` (380 px jusqu’à 680 px, 460 px au-delà), définie sur `.detail-modal` dans `finesse.css` et lue par `.detail-backdrop` dans `style.css`. Les 12 règles de hauteur devenues mortes (`style.css`, `finesse.css`, `interactions.css`) et la variable inutilisée `--detail-banner-h` sont retirées. Le repli au scroll (`--detail-h`) est inchangé. Mesure avant/après sur 336 combinaisons (7 largeurs, avec ou sans jaquette, bannière, repli, édition du commentaire) : 336 identiques.
+- **Historique de la fiche :** les étapes du même jour se regroupent (« Ajouté, commencé et vu le 5 décembre 2026 », « Ajouté et commencé le … · Lu le … »). Les dates distinctes restent séparées.
+- **Nettoyage :** imports inutilisés retirés (`revealSurface` dans `app.js`, `OpenLibrary` et `CreatorCatalogWorks` dans `media-detail.js`) ; titre de ce fichier mis à jour.
+
+Validation : 322 tests Node, typecheck et contrôle de version. Parcours navigateur du projet : 18 réussis, 1 échec identique à la 5.1.6 non modifiée (Profil, histogramme : `AbortError: Transition was skipped`, rejet non observé de `transition.ready` dans `runViewTransition`).

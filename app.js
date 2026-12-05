@@ -66,7 +66,7 @@ import { createMediaDetailFeature } from "./features/media-detail.js";
 import { createLocalDatabase } from "./features/local-database.js";
 import { createMediaRepository } from "./features/media-repository.js";
 import { buildAppRoute, parseAppRoute } from "./features/app-route.js";
-import { prefersReducedMotion, runViewTransition, motionDuration, prepareDialogClose, animateHeightChange, revealSurface, shouldDismissSheet, replaceModalContent, animateDialogUpdate } from "./features/motion.js";
+import { prefersReducedMotion, runViewTransition, motionDuration, prepareDialogClose, animateHeightChange, shouldDismissSheet, replaceModalContent, animateDialogUpdate } from "./features/motion.js";
 import { applySystemBarColor, playCardSheen } from "./features/finesse.js";
 import { attachLogoEasterEgg, logoMarkHTML } from "./features/logo-easter-egg.js";
 
