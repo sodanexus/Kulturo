@@ -7,7 +7,7 @@ import { isDialogTransitioning, prefersReducedMotion, motionDuration, prepareDia
 // Fiches œuvre : rendu, enrichissement, métadonnées et ouverture de fiche.
 import { mediaLinks } from "./media-links.js";
 import { creatorRichText } from "./creator-rich-text.js";
-import { TitleLogos, IGDB, OpenLibrary, TMDb, TMDbDetails, TMDbImages, IGDBDetails, IGDBImages, Books, TMDbPeople, HardcoverAuthors, HardcoverPublishers, OpenLibraryAuthors, IGDBCompanies, CreatorCatalogWorks, CreatorDescriptions } from "../api.js";
+import { TitleLogos, IGDB, TMDb, TMDbDetails, TMDbImages, IGDBDetails, IGDBImages, Books, TMDbPeople, HardcoverAuthors, HardcoverPublishers, OpenLibraryAuthors, IGDBCompanies, CreatorDescriptions } from "../api.js";
 import { startBackdropDrift, startBackdropShow } from "./backdrop-motion.js";
 import { detailBackdropUrl } from "./book-banner.js";
 import {
@@ -1525,11 +1525,24 @@ function renderDetailHistoryHTML(e, options = {}) {
   const SEP = `<span class="detail-sep" aria-hidden="true"> · </span>`;
   const info = repeatInfo(e);
   const words = mediaWords(e.media_type);
-  const dateItem = (label, value) => value ? `${label} le ${formatReleaseDate(value)}` : "";
+  // Les étapes tombant le même jour se regroupent : « Ajouté, commencé et vu le 5 décembre 2026 ».
+  const steps = [
+    { label: "Ajouté", date: e.created_at ? new Date(e.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "" },
+    { label: "Commencé", date: e.date_started ? formatReleaseDate(e.date_started) : "" },
+    { label: words.done, date: e.date_finished ? formatReleaseDate(e.date_finished) : "" },
+  ].filter(step => step.date);
+  const groups = [];
+  for (const step of steps) {
+    const last = groups[groups.length - 1];
+    if (last && last.date === step.date) last.labels.push(step.label);
+    else groups.push({ date: step.date, labels: [step.label] });
+  }
+  const joinLabels = labels => {
+    const named = labels.map((label, index) => index ? label.charAt(0).toLowerCase() + label.slice(1) : label);
+    return named.length > 1 ? `${named.slice(0, -1).join(", ")} et ${named[named.length - 1]}` : named[0];
+  };
   const history = [
-    e.created_at ? `Ajouté le ${new Date(e.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}` : "",
-    dateItem("Commencé", e.date_started),
-    dateItem(words.done, e.date_finished),
+    ...groups.map(group => `${joinLabels(group.labels)} le ${group.date}`),
     info.total > 1 ? `${info.repeats} ${info.repeats > 1 ? words.replay[1] : words.replay[0]}` : "",
   ].filter(Boolean);
   return history.length ? `<p class="detail-history detail-history-section">${history.map(esc).join(SEP)}</p>` : "";
