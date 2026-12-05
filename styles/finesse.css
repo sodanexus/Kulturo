@@ -297,8 +297,6 @@ body[data-scrolled="true"] .scroll-progress { opacity: 1; }
     height: min(880px, calc(100dvh - 3rem - var(--safe-top) - var(--safe-bottom)));
     max-height: min(880px, calc(100dvh - 3rem - var(--safe-top) - var(--safe-bottom)));
   }
-  .detail-backdrop { height: 240px; }
-  .detail-backdrop.has-backdrop { height: 300px; }
   .detail-poster,
   .detail-poster-placeholder { width: 128px; min-width: 128px; height: 192px; }
   .detail-title { font-size: clamp(1.6rem, 2.2vw, 2.1rem); }
@@ -759,17 +757,14 @@ body[data-scrolled="true"] .scroll-progress { opacity: 1; }
 
 /* ═══════════════════════════════════════════════════════════
    4.2 — Fiche : en-tête à jaquette chevauchante, sections, notes
-   La bannière occupe le haut (--detail-banner-h) ; en dessous, le
+   La bannière occupe le haut (--detail-hero-h) ; en dessous, le
    voile se fond dans la surface de la fiche. La jaquette, agrandie,
    démarre sur la bannière et déborde dessous, avec titre et note.
    Les hauteurs ne s'appliquent qu'en dehors de .is-collapsible :
    le défilement pilote alors la hauteur par --detail-h (voir
    bindDetailScroll).
    ═══════════════════════════════════════════════════════════ */
-.detail-modal { --detail-banner-h: 120px; --detail-poster-w: 96px; --detail-poster-h: 144px; }
-.detail-modal:not(.is-collapsible) .detail-backdrop { height: 196px; }
-.detail-modal:not(.is-collapsible) .detail-backdrop.has-backdrop { height: 214px; }
-.detail-modal .detail-backdrop.has-backdrop { --detail-banner-h: 128px; }
+.detail-modal { --detail-poster-w: 96px; --detail-poster-h: 144px; }
 .detail-modal .detail-backdrop-content {
   gap: .85rem;
   padding: .75rem 1rem;
@@ -797,10 +792,7 @@ body[data-scrolled="true"] .scroll-progress { opacity: 1; }
 .detail-modal .detail-badges .badge { cursor: default; pointer-events: none; }
 
 @media (min-width: 681px) {
-  .detail-modal { --detail-banner-h: 150px; --detail-poster-w: 144px; --detail-poster-h: 216px; }
-  .detail-modal:not(.is-collapsible) .detail-backdrop { height: 270px; }
-  .detail-modal:not(.is-collapsible) .detail-backdrop.has-backdrop { height: 320px; }
-  .detail-modal .detail-backdrop.has-backdrop { --detail-banner-h: 200px; }
+  .detail-modal { --detail-poster-w: 144px; --detail-poster-h: 216px; }
   .detail-modal .detail-backdrop-content { gap: 1.25rem; padding: 1rem 1.5rem; }
 }
 
@@ -1251,9 +1243,6 @@ button.detail-collection-item:focus-visible { outline: 2px solid var(--accent); 
 }
 
 /* 4.8.3 — Bandeau Cinéma uniquement. Corps de fiche et synopsis inchangés. */
-.detail-modal.detail-cinema:not(.is-collapsible) .detail-backdrop {
-  height: 390px;
-}
 .detail-cinema .detail-backdrop-gradient {
   background: linear-gradient(180deg, rgba(12,13,17,.08) 0%, rgba(12,13,17,.12) 24%, rgba(19,21,27,.48) 52%, rgba(19,21,27,.92) 83%, #13151b 100%),
     linear-gradient(rgba(19,21,27,calc(var(--detail-p, 0) * .85)), rgba(19,21,27,calc(var(--detail-p, 0) * .85)));
@@ -1273,7 +1262,6 @@ button.detail-collection-item:focus-visible { outline: 2px solid var(--accent); 
 .detail-cinema:not(.detail-without-poster) .detail-backdrop-info { padding-bottom:.2rem; }
 .detail-cinema:not(.detail-without-poster) .detail-title { margin-bottom:.6rem; }
 @media(max-width:680px) {
-  .detail-modal.detail-cinema:not(.is-collapsible) .detail-backdrop { height:340px; }
   .detail-modal.detail-cinema .detail-backdrop-content { padding:1rem 1.25rem; gap:1rem; }
   .detail-cinema.detail-without-poster .detail-title-with-logo { min-height:64px; }
   .detail-cinema.detail-without-poster .detail-title-logo { height:64px; max-width:220px; max-height:64px; }
@@ -1361,13 +1349,11 @@ button.detail-collection-item:focus-visible { outline: 2px solid var(--accent); 
 }
 .detail-facts.detail-isbn { margin: 0 0 .9rem; font-size: var(--type-label); }
 
-/* Bannière plus haute. Les hauteurs 390/340 de 4.8.3 étaient écrasées par la règle
-   .has-backdrop d'interactions.css (214/320 effectifs) : sélecteur plus précis ici. */
-.detail-modal.detail-cinema:not(.is-collapsible) .detail-backdrop,
-.detail-modal.detail-cinema:not(.is-collapsible) .detail-backdrop.has-backdrop { height: 380px; }
+/* Hauteur de la bannière : UNE seule valeur, lue par .detail-backdrop (style.css).
+   Le repli au scroll la remplace par --detail-h (bindDetailScroll), inchangé. */
+.detail-modal { --detail-hero-h: 380px; }
 @media (min-width: 681px) {
-  .detail-modal.detail-cinema:not(.is-collapsible) .detail-backdrop,
-  .detail-modal.detail-cinema:not(.is-collapsible) .detail-backdrop.has-backdrop { height: 460px; }
+  .detail-modal { --detail-hero-h: 460px; }
 }
 
 /* 4.9.7 — Une seule échelle pour les repères du bandeau (sans toucher au corps). */

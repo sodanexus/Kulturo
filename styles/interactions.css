@@ -280,13 +280,6 @@ input::placeholder, textarea::placeholder { color: var(--text-3); opacity: 1; }
 .detail-modal[data-detail-stagger] .detail-body,
 .detail-modal[data-detail-stagger] .detail-backdrop-info { animation: none; }
 .detail-info-slot[data-height-changing] { overflow: clip; }
-/* Réserver la hauteur finale existante avant l'image distante. */
-.detail-modal:not(.is-collapsible) .detail-backdrop,
-.detail-modal:not(.is-collapsible) .detail-backdrop.has-backdrop { height: 214px; }
-@media (min-width: 681px) {
-  .detail-modal:not(.is-collapsible) .detail-backdrop,
-  .detail-modal:not(.is-collapsible) .detail-backdrop.has-backdrop { height: 320px; }
-}
 
 /* Le retour d’édition conserve le redimensionnement, sans rejouer l’entrée du contenu. */
 .detail-modal[data-detail-restored] :is(.detail-backdrop-info,.detail-block-in,.detail-synopsis-arriving,.detail-info-arriving,.detail-body) { animation:none; }
