@@ -14,7 +14,7 @@ test("la lueur au curseur couvre toutes les pages où il y a des affiches", () =
 });
 
 test("la lueur de la Bibliothèque passe devant la jaquette (z-index 3) et suit son inclinaison", () => {
-  const css = read("../styles/finesse.css");
+  const css = read("../styles/finesse.css") + read("../styles/fiche.css");
   assert.match(css, /\.media-card:not\(\.upcoming-card\)::after \{\s*z-index: 4;/);
   assert.match(css, /\.media-card:not\(\.upcoming-card\)\.is-tilting::after \{\s*transform: perspective\(800px\) rotateX\(var\(--rx/);
   // Sorties, Profil et Journal : la lueur vit dans le cadre de l'affiche.
@@ -32,5 +32,5 @@ test("animations : courbes à départ rapide et survol d'affiche asymétrique", 
   assert.doesNotMatch(css, /cubic-bezier\(\.333333, 0, \.666667, 1\)/);
   assert.match(css, /--poster-dur: 90ms/);
   assert.match(css, /--poster-dur: 260ms/);
-  assert.match(read("../styles/finesse.css"), /transform var\(--poster-dur/);
+  assert.match(read("../styles/finesse.css") + read("../styles/fiche.css"), /transform var\(--poster-dur/);
 });

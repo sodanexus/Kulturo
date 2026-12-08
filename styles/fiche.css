@@ -1,0 +1,1275 @@
+/* ═══════════════════════════════════════════════════════════
+   Fiche d'œuvre — toutes les règles .detail-* au même endroit.
+   Chargé en dernier (après navigation.css). L'ordre des règles est celui
+   d'origine : ne le modifie pas sans remesurer la fiche.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ══ Issu de style.css ══ */
+/* ── Fiche détaillée ──────────────────────────────────────── */
+.detail-modal {
+  --modal-max-width: 640px;
+  overflow: hidden;
+  padding: 0;
+  border-radius: var(--radius-xl);
+  isolation: isolate;
+}
+/* ── Backdrop ── */
+.detail-backdrop {
+  position: relative;
+  /* Hauteur de la bannière : une seule source, --detail-hero-h (définie sur .detail-modal, finesse.css). */
+  height: var(--detail-hero-h, 380px);
+  background: var(--bg-3);
+  overflow: hidden;
+  flex-shrink: 0;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  transform: translateZ(0); /* force GPU layer — clips children on Safari/Chrome */
+}
+.detail-backdrop-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(0,0,0,.35) 0%,
+    rgba(0,0,0,.65) 60%,
+    rgba(13,13,15,1) 100%);
+  z-index: 1;
+}
+/* Fallback poster flou — via ::before pour ne pas flouter les enfants */
+.detail-backdrop.has-fallback {
+  background: none !important;
+}
+.detail-backdrop.has-fallback::before {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  background-image: var(--fallback-img);
+  background-size: cover;
+  background-position: center;
+  filter: blur(22px) saturate(1.5) brightness(.85);
+  z-index: 0;
+}
+.detail-close-btn:hover { background: rgba(0,0,0,.7); }
+.detail-backdrop-content {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+.detail-poster {
+  width: 80px;
+  min-width: 80px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 2px);
+  box-shadow: 0 4px 20px rgba(0,0,0,.6);
+  flex-shrink: 0;
+}
+.detail-poster-placeholder {
+  width: 80px;
+  height: 120px;
+  background: var(--bg-2);
+  border-radius: calc(var(--radius) - 2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--type-metric-md);
+  flex-shrink: 0;
+}
+.detail-backdrop-info {
+  flex: 1;
+  min-width: 0;
+}
+.detail-title {
+  font-size: var(--type-title-md);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -.022em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  margin-bottom: .3rem;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0,0,0,.8);}
+.detail-rating {
+  margin-bottom: .4rem;
+}
+.detail-rating .rating-score {
+  color: var(--brand-gold);
+  font-size: var(--type-body);
+}
+.detail-badges {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  flex-wrap: wrap;
+}
+.detail-fav {
+  color: var(--brand-coral);
+  font-size: var(--type-body);
+}
+/* ── Body ── */
+.detail-body {
+  overflow-y: auto;
+  max-height: calc(92vh - 280px); /* hauteur dispo sous le backdrop */
+  padding: 1rem 1.25rem .5rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+.detail-meta {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+/* ── Synopsis fiche détaillée ─────────────────────────────── */
+.detail-synopsis {
+  background: var(--bg-3);
+  border-radius: var(--radius);
+  padding: .75rem;
+  font-size: var(--type-body);
+  color: var(--text-2);
+  line-height: 1.6;
+  margin-bottom: .75rem;
+}
+.detail-ext-link:hover { opacity: 1; }
+@media (max-width: 680px) {
+  .detail-modal::before { display: none; }
+  .detail-modal .detail-backdrop { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+}
+/* Couche backdrop qui fade par-dessus le fallback */
+.detail-backdrop-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  z-index: 0;
+  transition: opacity .6s ease;
+}
+/* ── Sections fiche détail enrichie ────────────────────────── */
+.detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+.detail-section-label {
+  font-size: var(--type-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;}
+.detail-section-content { }
+.detail-synopsis-slot:empty,
+.detail-info-slot:empty { display: none; }
+.detail-info-slot {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+.detail-synopsis-slot.is-transitioning {
+  display: grid;
+}
+.detail-synopsis-slot.is-transitioning > .detail-section {
+  grid-area: 1 / 1;
+}
+.detail-synopsis-skeleton {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(1.7em * 4 + 1.45rem);
+  padding: .12rem 0;
+}
+.detail-synopsis-skeleton i,
+.detail-synopsis-skeleton b {
+  display: block;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--bg-3), var(--bg-4), var(--bg-3));
+  background-size: 220% 100%;
+  animation: detailSynopsisShimmer 1.25s ease-in-out infinite;
+}
+.detail-synopsis-skeleton i:nth-of-type(1) { width: 96%; }
+.detail-synopsis-skeleton i:nth-of-type(2) { width: 89%; }
+.detail-synopsis-skeleton i:nth-of-type(3) { width: 93%; }
+.detail-synopsis-skeleton i:nth-of-type(4) { width: 68%; }
+.detail-synopsis-skeleton b { width: 58px; height: 9px; margin-top: .2rem; }
+@keyframes detailSynopsisShimmer{
+  from { background-position: 200% 0; opacity: .55; }
+  to { background-position: -20% 0; opacity: 1; }
+}
+.detail-info-slot.is-resizing {
+  overflow: hidden;
+  transition: height .32s var(--ease-smooth);
+}
+.detail-info-slot.is-revealing > * {
+  animation: detailInfoArrive .25s var(--ease-smooth) both;
+}
+@keyframes detailInfoArrive{
+  from { opacity: .25; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.detail-synopsis-text {
+  font-size: var(--type-body);
+  color: var(--text-2);
+  line-height: 1.65;
+  margin: 0;
+}
+.detail-synopsis-wrap .detail-synopsis-text {
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: .002em;
+}
+.detail-chip {
+  display: inline-block;
+  padding: .25rem .65rem;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  font-size: var(--type-control);
+  color: var(--text-2);
+  font-weight: 500;
+}
+/* ── Synopsis tronqué avec voir plus ───────────────────────── */
+.detail-synopsis-wrap {
+  --synopsis-lines: 4;
+  --synopsis-collapsed-height: calc(1.65em * var(--synopsis-lines));
+  --synopsis-expanded-height: 1000px;
+  position: relative;
+}
+.detail-synopsis-clip {
+  overflow: hidden;
+  max-height: var(--synopsis-collapsed-height);
+  will-change: max-height;}
+.detail-synopsis-wrap.expanded .detail-synopsis-clip {
+  max-height: var(--synopsis-expanded-height);
+}
+.detail-synopsis-wrap.is-overflowing:not(.expanded) .detail-synopsis-clip {
+  /* Le masque révèle directement le fond réel de la modale : aucun raccord
+     visible entre les thèmes clair/sombre et aucune position fixe à ajuster. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 1.2rem), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 1.2rem), transparent 100%);
+}
+.detail-synopsis-toggle {
+  display: block;
+  margin-top: .35rem;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: var(--type-control);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+.detail-synopsis-toggle:hover { text-decoration: underline; }
+.detail-synopsis-toggle.is-ready {
+  animation: synopsisControlIn .2s var(--ease-smooth) both;
+}
+.detail-synopsis-toggle.is-changing {
+  animation: synopsisLabelChange .2s ease-out both;
+}
+.detail-fav { opacity: 0; transform: scale(.7); }
+.detail-fav.is-active { opacity: 1; transform: scale(1); }
+.detail-modal .modal-footer {
+  align-items: center;
+  justify-content: space-between;
+}
+.detail-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .5rem;
+  margin-left: auto;
+}
+@media (max-width: 680px) {
+  .detail-footer-actions { gap: .4rem; }
+  .detail-footer-actions .btn { min-height: 36px; }
+}
+@media (max-width: 680px) {
+
+  /* La fiche montre les actions plus tôt, sans masquer aucune information. */
+  .detail-backdrop-content { gap: .75rem; padding: .75rem 1rem; }
+  .detail-poster,
+  .detail-poster-placeholder { width: 62px; min-width: 62px; height: 92px; }
+  .detail-title { font-size: var(--type-detail-title); }
+  .detail-rating { margin-bottom: .25rem; }
+  .detail-body { max-height: calc(92dvh - 220px); }
+}
+/* Indicateur de revisionnage à côté du coup de cœur. */
+.detail-repeat {
+  display: inline-flex;
+  align-items: center;
+  gap: .2rem;
+  max-width: 0;
+  overflow: hidden;
+  color: var(--brand-teal);
+  opacity: 0;
+  transform: scale(.75);
+  transform-origin: left center;
+  transition: opacity var(--motion-fast) ease, transform var(--motion-fast) ease, max-width var(--motion-base) ease;
+}
+.detail-repeat.is-active { max-width: 64px; opacity: 1; transform: scale(1); }
+.detail-repeat.is-progress { color: var(--brand-teal); }
+.detail-repeat .icon-repeat { width: 14px; height: 14px; }
+.detail-repeat strong { font-size: var(--type-caption); line-height: 1; }
+.detail-footer-actions-readonly { width: 100%; justify-content: flex-end; }
+
+/* ══ Issu de styles/mobile-polish.css ══ */
+.detail-meta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .28rem;
+  min-height: 30px;
+  padding: .25rem .58rem;
+  cursor: pointer;
+  transition:
+    color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease,
+    transform var(--motion-fast) ease;
+}
+.detail-meta-link > span:last-child { color: var(--text-3); font-size: var(--type-label); }
+.detail-meta-link:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: var(--accent-glow);
+  color: var(--accent-2);
+  transform: translateY(-1px);
+}
+.detail-meta-link:active { transform: scale(.97); }
+.detail-swipe-handle { display: none; }
+@media (max-width: 680px) {
+
+  /* Le geste complète la fermeture explicite, accessible aussi au clavier. */
+  .detail-swipe-handle {
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    z-index: 9;
+    display: block;
+    width: 36px;
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(255,255,255,.62);
+    box-shadow: 0 1px 5px rgba(0,0,0,.28);
+    pointer-events: none;
+    transform: translateX(-50%);
+  }
+  .detail-meta-link { min-height: 34px; }
+
+  :where(.btn, .btn-icon, .bottom-nav-item, .nav-item, .filter-chip, .wz-status-btn, .detail-meta-link) {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+.is-restoring-view .detail-synopsis-clip { transition: none; }
+/* La fiche réserve sa géométrie finale avant le départ de la jaquette.
+   Les enrichissements grandissent dans le corps défilable sans déplacer le
+   panneau centré, ce qui stabilise la destination sur iPad et desktop. */
+.detail-modal {
+  height: min(760px, calc(100dvh - 2rem - var(--safe-top) - var(--safe-bottom)));
+  max-height: min(760px, calc(100dvh - 2rem - var(--safe-top) - var(--safe-bottom)));
+  contain: layout paint;
+}
+.detail-modal .detail-body {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overscroll-behavior: contain;
+}
+/* Enrichissement local des fiches ---------------------------- */
+.detail-synopsis-empty {
+  margin: 0;
+  color: var(--text-3);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  font-style: italic;
+  line-height: 1.6;
+}
+.detail-info-content:empty { display: none; }
+.detail-info-slot.is-transitioning { display: grid; }
+.detail-info-slot.is-transitioning > .detail-info-content { grid-area: 1 / 1; }
+.detail-info-skeleton {
+  display: grid;
+  gap: .45rem;
+  padding: .15rem 0;
+}
+.detail-info-skeleton i {
+  width: 72%;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--bg-3), var(--bg-4), var(--bg-3));
+  background-size: 220% 100%;
+  animation: detailSynopsisShimmer var(--motion-shimmer) ease-in-out infinite;
+}
+.detail-info-skeleton i + i { width: 51%; }
+
+/* ══ Issu de styles/design-system-v4.css ══ */
+@media (max-width: 680px) {
+  .detail-footer-actions { flex-wrap: wrap; }
+}
+.detail-modal[data-cover-accent="dominant"] {
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, .07),
+              0 0 0 1px color-mix(in srgb, var(--cover-ambient, var(--accent)) 20%, transparent),
+              0 40px 110px -44px color-mix(in srgb, var(--cover-ambient, var(--accent)) 55%, transparent);
+}
+.detail-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(80% 140% at 16% 100%, color-mix(in srgb, var(--cover-ambient, var(--accent)) 38%, transparent), transparent 70%),
+    radial-gradient(55% 100% at 100% 0%, color-mix(in srgb, var(--cover-ambient-soft, var(--accent-2)) 20%, transparent), transparent 72%);
+}
+.detail-modal[data-cover-accent="dominant"] .detail-body {
+  background-image: radial-gradient(70% 240px at 18% 0%, color-mix(in srgb, var(--cover-ambient, var(--accent)) 8%, transparent), transparent 80%);
+  background-repeat: no-repeat;
+}
+@media (min-width: 681px) {
+  .detail-modal[data-cover-accent="dominant"] {
+    box-shadow:
+      var(--shadow-lg),
+      inset 0 1px 0 color-mix(in srgb, var(--cover-ambient-soft, var(--accent-2)) 28%, rgba(255, 255, 255, .06)),
+      0 0 0 1px color-mix(in srgb, var(--cover-ambient, var(--accent)) 34%, transparent),
+      0 0 46px -6px color-mix(in srgb, var(--cover-ambient, var(--accent)) 30%, transparent),
+      0 34px 140px -24px color-mix(in srgb, var(--cover-ambient, var(--accent)) 50%, transparent),
+      0 -26px 110px -46px color-mix(in srgb, var(--cover-ambient-soft, var(--accent-2)) 26%, transparent);
+  }
+  .detail-backdrop::after {
+    background:
+      radial-gradient(90% 150% at 12% 100%, color-mix(in srgb, var(--cover-ambient, var(--accent)) 40%, transparent), transparent 66%),
+      radial-gradient(55% 105% at 100% 0%, color-mix(in srgb, var(--cover-ambient-soft, var(--accent-2)) 19%, transparent), transparent 70%),
+      linear-gradient(to bottom, color-mix(in srgb, var(--cover-ambient, var(--accent)) 5%, transparent), transparent 55%);
+  }
+  .detail-modal[data-cover-accent="dominant"] .detail-body {
+    background-image:
+      radial-gradient(85% 380px at 14% 0%, color-mix(in srgb, var(--cover-ambient, var(--accent)) 14%, transparent), transparent 80%),
+      radial-gradient(60% 300px at 100% 24%, color-mix(in srgb, var(--cover-ambient-soft, var(--accent-2)) 5%, transparent), transparent 82%);
+  }
+}
+@media (min-width: 681px) {
+  .detail-modal {
+    --modal-max-width: 860px;
+    height: min(880px, calc(100dvh - 3rem - var(--safe-top) - var(--safe-bottom)));
+    max-height: min(880px, calc(100dvh - 3rem - var(--safe-top) - var(--safe-bottom)));
+  }
+  .detail-poster,
+  .detail-poster-placeholder { width: 128px; min-width: 128px; height: 192px; }
+  .detail-title { font-size: clamp(1.6rem, 2.2vw, 2.1rem); }
+}
+@media (max-width: 680px) {
+  .detail-modal .modal-footer {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: .5rem;
+  }
+  .detail-modal .detail-footer-actions {
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    margin-left: 0;
+    gap: .5rem;
+  }
+  .detail-modal .detail-ext-link {
+    flex: 0 0 var(--control-height);
+    width: var(--control-height);
+    height: var(--control-height);
+    min-height: var(--control-height);
+    padding: 0;
+    justify-content: center;
+  }
+  .detail-modal .detail-ext-label {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .detail-modal .detail-footer-actions > .btn-primary {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: var(--control-height);
+    justify-content: center;
+  }
+}
+/* Entête rétractable (voir bindDetailScroll) : le bandeau est sorti du flux,
+   le corps réserve sa hauteur déployée. Hauteur = déployée → compacte. */
+.detail-modal { --detail-compact-h: 64px; }
+.detail-modal.is-collapsible .detail-backdrop {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 4;
+  height: calc(var(--detail-h) - var(--detail-p, 0) * (var(--detail-h) - var(--detail-compact-h)));
+  box-shadow: 0 14px 28px -16px rgba(0, 0, 0, calc(var(--detail-p, 0) * .75));
+}
+.detail-modal.is-collapsible .detail-body {
+  padding-top: calc(var(--detail-h) + 1rem);
+}
+.detail-modal .detail-backdrop-layer,
+.detail-modal .detail-backdrop.has-fallback::before { will-change: auto; }
+.detail-modal.is-collapsible .detail-close-btn { z-index: 10; }
+/* La fermeture garde sa propre place à droite de la barre compacte.
+   Sa zone et celle des notes utilisent les mêmes dimensions. */
+.detail-modal {
+  --detail-close-size: var(--control-height);
+  --detail-close-inset: 1rem;
+  --detail-close-gap: 1rem;
+}
+@media (min-width: 681px) {
+  .detail-modal .detail-close-btn {
+    top: calc((var(--detail-compact-h) - var(--detail-close-size)) / 2);
+    right: var(--detail-close-inset);
+    width: var(--detail-close-size);
+    min-width: var(--detail-close-size);
+    height: var(--detail-close-size);
+    min-height: var(--detail-close-size);
+    background: transparent;
+    border-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    color: rgba(255, 255, 255, .42);
+    transition: background .25s var(--ease-expo), color .25s var(--ease-expo);
+  }
+  .detail-modal .detail-close-btn svg {
+    width: 12px;
+    height: 12px;
+    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .55));
+  }
+  .detail-modal .detail-close-btn:hover,
+  .detail-modal .detail-close-btn:focus-visible {
+    background: rgba(0, 0, 0, .3);
+    color: #fff;
+  }
+}
+@media (min-width: 681px) and (hover: hover) and (pointer: fine) {
+  .detail-modal { --detail-close-size: 32px; }
+}
+@media (max-width: 680px) {
+  .detail-modal.mobile-swipe-sheet .detail-close-btn { display: none; }
+}
+/* Le bloc affiche + titre s'efface vers le haut, la barre compacte prend le relais. */
+.detail-backdrop-content {
+  opacity: calc(1 - var(--detail-p, 0) * 1.5);
+  transform: translate3d(0, calc(var(--detail-p, 0) * -16px), 0);
+}
+.detail-compact-bar {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  height: var(--detail-compact-h);
+  padding: 0 calc(var(--detail-close-inset) + var(--detail-close-size) + var(--detail-close-gap)) 0 1.25rem;
+  opacity: calc((var(--detail-p, 0) - .45) * 2);
+  transform: translate3d(0, calc((1 - var(--detail-p, 0)) * 10px), 0);
+  pointer-events: none;
+}
+@media (max-width: 680px) {
+  .detail-modal.mobile-swipe-sheet .detail-compact-bar { padding-right: 1.25rem; }
+}
+.detail-compact-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -.015em;
+  color: #fff;
+  text-shadow: 0 1px 12px rgba(0,0,0,.6);
+}
+/* Groupe de droite : coup de cœur et revisionnage (s'il y en a), puis la note. */
+.detail-compact-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  flex-shrink: 0;
+}
+.detail-compact-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+}
+.detail-compact-badges:empty { display: none; }
+.detail-compact-fav {
+  color: var(--brand-coral);
+  font-size: 1rem;
+  line-height: 1;
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .55));
+}
+.detail-compact-repeat {
+  display: inline-flex;
+  align-items: center;
+  gap: .2rem;
+  color: var(--brand-teal);
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .55));
+}
+.detail-compact-repeat .icon-repeat { width: 14px; height: 14px; }
+.detail-compact-repeat strong { font-size: var(--type-caption); line-height: 1; }
+/* La note garde son or de base, comme dans l'entête déployé : elle ne suit
+   plus la couleur d'accent de la jaquette. */
+.detail-compact-rating {
+  flex-shrink: 0;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-gold);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .6);
+}
+/* Ombre au-dessus du pied de fiche quand il reste du contenu à lire. */
+.detail-modal .modal-footer { position: relative; }
+.detail-modal.has-more-below .modal-footer::before { opacity: 1; }
+/* Note : l'étoile pop, un 10/10 s'illumine. */
+.detail-rating .rating-star { display: inline-block; margin-right: .22em; transform-origin: 50% 55%; }
+.detail-rating .rating-num { font-variant-numeric: tabular-nums; }
+.detail-rating .rating-score.is-rating-pop .rating-star { animation: ratingStarPop .55s var(--ease-spring) both; }
+.detail-rating .rating-score.is-perfect.is-rating-pop { animation: ratingGlow 1.1s ease-out .5s 1; }
+.detail-fav.is-fav-pop {
+  display: inline-block;
+  transform-origin: 50% 55%;
+  animation:
+    favHeartPop .62s var(--ease-spring) var(--fav-pop-delay, 0ms) both,
+    favHeartGlow 1s ease-out calc(var(--fav-pop-delay, 0ms) + 300ms) 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .detail-fav.is-fav-pop { animation: none; }
+  .detail-backdrop-content,
+  .detail-compact-bar { transform: none !important; will-change: auto; }
+}
+/* ============================================================
+   Bannière vivante : dérive lente de l'image et fondu enchaîné
+   entre plusieurs images (voir features/backdrop-motion.js).
+   ============================================================ */
+.detail-backdrop-layer { transform-origin: center; }
+.detail-backdrop-layer.is-current,
+.detail-backdrop-layer.is-leaving {
+  animation: backdropDrift 18s linear forwards;
+}
+.detail-backdrop-layer.is-leaving { z-index: -1; }
+/* La jaquette floutée (fiches ouvertes avant l'arrivée de la bannière, comme
+   les jeux) passe sous l'image sortante, sinon elle apparaît pendant le fondu. */
+.detail-backdrop.has-show.has-fallback::before { z-index: -2; }
+.detail-backdrop.has-show .detail-backdrop-layer {
+  transition: opacity 1.9s cubic-bezier(.4, 0, .2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .detail-backdrop-layer.is-current,
+  .detail-backdrop-layer.is-leaving { animation: none; }
+}
+/* ═══════════════════════════════════════════════════════════
+   4.2 — Fiche : en-tête à jaquette chevauchante, sections, notes
+   La bannière occupe le haut (--detail-hero-h) ; en dessous, le
+   voile se fond dans la surface de la fiche. La jaquette, agrandie,
+   démarre sur la bannière et déborde dessous, avec titre et note.
+   Les hauteurs ne s'appliquent qu'en dehors de .is-collapsible :
+   le défilement pilote alors la hauteur par --detail-h (voir
+   bindDetailScroll).
+   ═══════════════════════════════════════════════════════════ */
+.detail-modal { --detail-poster-w: 96px; --detail-poster-h: 144px; }
+.detail-modal .detail-backdrop-content {
+  gap: .85rem;
+  padding: .75rem 1rem;
+  align-items: flex-end;
+}
+.detail-modal .detail-poster,
+.detail-modal .detail-poster-placeholder {
+  width: var(--detail-poster-w);
+  min-width: var(--detail-poster-w);
+  height: var(--detail-poster-h);
+  border-radius: calc(var(--radius) - 2px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 255, 255, .08);
+}
+/* Voile : léger sur la bannière, plein sous elle. La couche compacte
+   (barre au défilement) reprend un fond sombre au fil de --detail-p. */
+.detail-modal .detail-backdrop-gradient {
+  background: linear-gradient(180deg, rgba(12,13,17,.18), rgba(12,13,17,.64) 72%, rgba(12,13,17,.86)),
+    linear-gradient(rgba(19,21,27,calc(var(--detail-p, 0) * .7)), rgba(19,21,27,calc(var(--detail-p, 0) * .7)));
+}
+.detail-modal .detail-title { text-shadow: 0 1px 10px rgba(0, 0, 0, .75), 0 0 2px rgba(0, 0, 0, .5); }
+.detail-modal .detail-rating { text-shadow: 0 1px 8px rgba(0, 0, 0, .7); }
+.detail-modal .detail-backdrop-info { padding-bottom: .15rem; }
+.detail-modal .detail-badges { margin-top: .5rem; }
+/* Badge de statut : purement informatif sur la fiche. */
+.detail-modal .detail-badges .badge { cursor: default; pointer-events: none; }
+@media (min-width: 681px) {
+  .detail-modal { --detail-poster-w: 144px; --detail-poster-h: 216px; }
+  .detail-modal .detail-backdrop-content { gap: 1.25rem; padding: 1rem 1.5rem; }
+}
+/* ── Bas de fiche minimaliste ────────────────────────────────
+   Synopsis, une ligne de repères, des crédits en liens soulignés,
+   un casting qui défile, les notes externes et l'historique en
+   une ligne discrète. Pas de titres de section hors « Synopsis ». */
+.detail-modal {
+  --fiche-text: var(--text);   /* crédits */
+  --fiche-soft: var(--text-2);   /* synopsis */
+  --fiche-chip: var(--text-2);   /* puces du casting */
+  --fiche-chip-bg: #1d2028;
+  --fiche-muted: var(--text-3);  /* repères, historique, libellés */
+  --fiche-line: #3a3d49;   /* soulignement des liens */
+}
+.detail-info-content { display: flex; flex-direction: column; gap: 0; }
+.detail-modal .detail-synopsis-text { color: var(--fiche-soft); }
+.detail-modal .detail-synopsis-section .detail-section-label { color: var(--fiche-muted); }
+.detail-modal .detail-synopsis-toggle { color: var(--accent); }
+.detail-section-label { color: var(--text-3); }
+.detail-synopsis-section .detail-section-label { margin-bottom: .1rem; }
+.detail-facts {
+  margin: 1.1rem 0 .3rem;
+  color: var(--fiche-muted);
+  font-size: var(--type-body);
+  font-variant-numeric: tabular-nums;
+}
+.detail-credits {
+  margin: 0 0 .9rem;
+  font-size: var(--type-body);
+  line-height: 1.75;
+  color: var(--fiche-text);
+}
+/* Points de séparation bien visibles (même teinte que le texte discret). */
+.detail-sep { color: var(--fiche-muted); padding: 0 .1em; }
+/* Lien souligné : même action qu'une puce (feuille de l'artiste, du genre…). */
+.detail-link {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--fiche-line);
+  background: none;
+  color: var(--fiche-text);
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  transition: color var(--motion-fast) ease, border-color var(--motion-fast) ease;
+}
+.detail-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.detail-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+/* Casting : rangée qui défile, bords fondus (la rangée déborde du corps). */
+.detail-cast-section { margin: 0 -1.25rem .95rem; }
+.detail-cast-row {
+  display: flex;
+  gap: .5rem;
+  padding: 0 1.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 1.25rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+}
+.detail-cast-row::-webkit-scrollbar { display: none; }
+.detail-cast-row .detail-chip {
+  flex: none;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  border-color: transparent;
+  background: var(--fiche-chip-bg);
+  color: var(--fiche-chip);
+  padding: .3rem .75rem;
+}
+.detail-cast-row .detail-chip > span { color: inherit; font-size: inherit; }
+.detail-cast-row .detail-chip:hover { color: var(--accent-2); }
+@media (hover: hover) {
+  /* À la souris, une fine barre rend le défilement découvrable. */
+  .detail-cast-row { scrollbar-width: thin; scrollbar-color: var(--border-2) transparent; padding-bottom: .35rem; }
+}
+/* Notes externes : logo coloré de la source + note. */
+.detail-external-section { margin: 0 0 1rem; }
+.detail-external-ratings { display: flex; flex-wrap: wrap; gap: .5rem; }
+.detail-external-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  box-sizing: border-box;
+  min-height: 30px;
+  padding: 0 .7rem 0 .3rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--fiche-soft);
+  font-size: var(--type-body);
+  line-height: 1.2;
+}
+.detail-external-rating strong { color: var(--fiche-text); font-weight: 700; font-variant-numeric: tabular-nums; }
+.detail-external-rating small { color: var(--text-3); font-size: var(--type-caption); }
+.detail-external-logo {
+  display: grid;
+  place-items: center;
+  height: 20px;
+  padding: 0 .4rem;
+  border-radius: 999px;
+  background: var(--bg-4);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+.detail-external-logo.is-tmdb { background: linear-gradient(90deg, #90cea1, #01b4e4); color: #0d253f; }
+.detail-external-logo.is-igdb { background: #9147ff; }
+.detail-external-pending { display: block; width: 1px; height: 30px; }
+/* Notes multiples d'une même source (IGDB public / presse) :
+   mobile = une pastille qui se retourne au tap ; grand écran = côte à côte. */
+.detail-external-flip { display: contents; }
+.detail-external-faces { display: contents; }
+@media (max-width: 719px), (hover: none) {
+  .detail-external-flip {
+    position: relative;
+    display: inline-grid;
+    perspective: 420px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    border-radius: 999px;
+    touch-action: manipulation;
+  }
+  .detail-external-flip:focus-visible { outline: 2px solid #9147ff; outline-offset: 2px; }
+  .detail-external-faces { display: inline-grid; transform-style: preserve-3d; }
+  .detail-external-faces > .detail-external-rating {
+    grid-area: 1 / 1;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    /* Calque permanent : sans cela, le texte est redessiné d'un coup au début et
+       à la fin du retournement (micro-saut visible, surtout sur iPhone). */
+    will-change: transform, opacity, filter;
+    opacity: 0;
+    visibility: hidden;
+    transform: rotateX(-90deg) scale(.92);
+    filter: blur(2px);
+    transition: transform .42s cubic-bezier(.2, .8, .2, 1), opacity .26s ease, filter .3s ease, visibility 0s linear .42s;
+  }
+  .detail-external-faces > .detail-external-rating[data-active] {
+    opacity: 1;
+    visibility: visible;
+    /* Jamais « none » : un état de repos explicite garde le calque et évite le
+       recalage du texte quand le retournement se termine. */
+    transform: rotateX(0deg) scale(1);
+    filter: blur(0px);
+    transition-delay: .06s, .06s, .06s, 0s;
+  }
+  .detail-external-flip.is-flipping .detail-external-faces > .detail-external-rating[data-active] strong {
+    animation: detailRatingPop .5s cubic-bezier(.2, 1.4, .4, 1) .08s both;
+  }
+  .detail-external-flip.is-flipping .detail-external-faces > .detail-external-rating[data-active] .detail-external-logo {
+    animation: detailRatingLogo .5s ease .05s both;
+  }
+}
+@keyframes detailRatingPop{ 0% { transform: scale(.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes detailRatingLogo{ 0% { transform: rotate(-12deg) scale(.85); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .detail-external-faces > .detail-external-rating { transform: none !important; filter: none !important; transition: opacity .15s ease, visibility 0s; }
+  .detail-external-flip.is-flipping strong,
+  .detail-external-flip.is-flipping .detail-external-logo { animation: none !important; }
+}
+.detail-info-skeleton[data-block] { margin: 0 0 .9rem; }
+/* Un bloc qui arrive après coup (note externe, casting…) entre en douceur :
+   fondu + léger glissement, pendant que la hauteur de la fiche s'ajuste. */
+.detail-block-in { animation: detailBlockIn .35s var(--ease-interface, ease-out) both; }
+@keyframes detailBlockIn{ from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .detail-block-in { animation: none; }
+}
+/* ── Commentaire personnel : bulle discrète, dans les codes visuels de Kulturo ── */
+.detail-note-slot {
+  position: relative;
+  margin: .05rem 0 .15rem;
+  padding-top: 1rem;
+  scroll-margin-bottom: 7.5rem;
+}
+.detail-note-slot::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent 76%);
+  opacity: .5;
+}
+.detail-note-input { scroll-margin-bottom: 8.5rem; }
+.detail-note-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .45rem; }
+.detail-note .detail-section-label {
+  color: var(--fiche-muted);
+  font-size: var(--type-caption);
+  font-weight: 650;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+}
+.detail-note-bubble {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: .75rem .95rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border));
+  border-radius: 15px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 7%, var(--fiche-chip-bg)), var(--fiche-chip-bg));
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--bg-1) 12%, transparent);
+}
+.detail-note-bubble::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: -5px;
+  width: 9px;
+  height: 9px;
+  background: color-mix(in srgb, var(--accent) 7%, var(--fiche-chip-bg));
+  border-left: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border));
+  border-top: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border));
+  transform: rotate(45deg);
+}
+.detail-note-text {
+  margin: 0;
+  color: var(--fiche-soft);
+  font-size: var(--type-body);
+  font-style: italic;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.detail-note-edit {
+  display: inline-grid; place-items: center;
+  width: 30px; height: 30px; padding: 0;
+  border: 0; border-radius: 999px; background: none;
+  color: var(--fiche-muted); cursor: pointer;
+  transition: color var(--motion-fast, .15s) ease, background-color var(--motion-fast, .15s) ease;
+}
+.detail-note-edit svg { width: 15px; height: 15px; }
+.detail-note-edit:hover { color: var(--accent); background: var(--fiche-chip-bg); }
+.detail-note-add {
+  position: relative;
+  display: inline-flex; align-items: center;
+  padding: .55rem .85rem;
+  border: 1px dashed color-mix(in srgb, var(--accent) 30%, var(--border-2));
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--accent) 4%, var(--fiche-chip-bg));
+  color: var(--fiche-muted); font: inherit; font-size: var(--type-control);
+  cursor: pointer;
+  transition: color var(--motion-fast, .15s) ease, border-color var(--motion-fast, .15s) ease, background-color var(--motion-fast, .15s) ease;
+}
+.detail-note-add::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: -5px;
+  width: 9px;
+  height: 9px;
+  background: color-mix(in srgb, var(--accent) 4%, var(--fiche-chip-bg));
+  border-left: 1px dashed color-mix(in srgb, var(--accent) 30%, var(--border-2));
+  border-top: 1px dashed color-mix(in srgb, var(--accent) 30%, var(--border-2));
+  transform: rotate(45deg);
+}
+.detail-note-add:hover { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--fiche-chip-bg)); }
+.detail-note-add:hover::before { background: color-mix(in srgb, var(--accent) 8%, var(--fiche-chip-bg)); border-color: var(--accent); }
+.detail-note-input {
+  display: block; width: 100%; box-sizing: border-box;
+  margin-top: .4rem; padding: .7rem .85rem;
+  min-height: 5.2rem; max-height: 40vh; resize: none;
+  border: 1px solid var(--border); border-radius: 12px;
+  background: var(--fiche-chip-bg); color: var(--text-1);
+  font: inherit; font-size: 16px; /* 16 px : évite le zoom automatique d'iOS au focus */
+  line-height: 1.55;
+}
+.detail-note-input::placeholder { color: var(--fiche-muted); }
+.detail-note-input:focus { outline: none; border-color: var(--accent); }
+.detail-note-actions { display: flex; align-items: center; justify-content: flex-end; gap: .5rem; margin-top: .6rem; }
+.detail-note-count { margin-right: auto; color: var(--fiche-muted); font-size: var(--type-caption); font-variant-numeric: tabular-nums; }
+.detail-note-actions .btn:disabled { opacity: .6; }
+.detail-history-slot { min-width: 0; }
+.detail-history { position: relative; margin: .1rem 0 0; padding-top: .65rem; border-top: 0; color: var(--fiche-muted); font-size: var(--type-label); line-height: 1.6; }
+/* Le texte réserve sa place ; le logo décodé se superpose sans déplacer la note. */
+.detail-title-with-logo { position: relative; min-height: 2.4em; display:flex; align-items:center; }
+.detail-title-text { transition: opacity 320ms ease; }
+.detail-title-logo { position:absolute; top:0; bottom:0; left:0; width:auto; height:96px; max-width:320px; max-height:96px; margin-block:auto; object-fit:contain; object-position:left center; opacity:0; transition:opacity 420ms ease; filter:drop-shadow(0 2px 5px rgba(0,0,0,.45)); pointer-events:none; }
+.has-title-logo .detail-title-logo { opacity:1; }
+.has-title-logo .detail-title-text, .detail-title-with-logo.is-logo-pending .detail-title-text { opacity:0; }
+/* Saga : posters qui défilent, comme le casting. ✓ = déjà dans la bibliothèque. */
+.detail-collection-section { margin: 0 -1.25rem .95rem; }
+.detail-collection-heading { margin: 0 1.25rem .5rem;}
+.detail-collection-heading span { color: var(--text-2);}
+.detail-collection-row { display: flex; gap: .65rem; padding: 0 1.25rem .35rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 1.25rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent); }
+.detail-collection-row::-webkit-scrollbar { display: none; }
+@media (hover: hover) { .detail-collection-row { scrollbar-width: thin; scrollbar-color: var(--border-2) transparent; }
+}
+.detail-collection-item { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 84px; padding: 0; border: 0; background: transparent; color: var(--text-2); font: inherit; text-align: left; scroll-snap-align: start; }
+button.detail-collection-item { cursor: pointer; }
+.detail-collection-cover { position: relative; display: block; width: 100%; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-3); }
+.detail-collection-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.detail-collection-placeholder { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: var(--text-3); }
+.detail-collection-item:not(.is-owned):not(.is-current) .detail-collection-cover img { opacity: .62; }
+.detail-collection-item.is-current .detail-collection-cover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.detail-collection-badge { position: absolute; right: 4px; bottom: 4px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #14151a; font-size: .7rem; font-weight: 800; }
+.detail-collection-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 600;}
+.detail-collection-item small { color: var(--text-3);}
+button.detail-collection-item:hover .detail-collection-name { color: var(--accent-2); }
+button.detail-collection-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 9px; }
+@media(max-width:680px) { .detail-title-logo { height:76px; max-width:240px; max-height:76px; }
+}
+@media(prefers-reduced-motion:reduce) { .detail-title-text, .detail-title-logo { transition:none; }
+}
+/* Films, séries et jeux : le titre/logo et les repères occupent seuls le bandeau. */
+.detail-without-poster .detail-backdrop-info { width:100%; min-width:0; }
+.detail-without-poster .detail-backdrop-content { padding:1.25rem 1.5rem; }
+.detail-without-poster .detail-title-with-logo { min-height:92px; }
+.detail-without-poster .detail-title-logo { height:92px; max-width:380px; max-height:92px; }
+.detail-title-logo.is-monochrome-logo { filter:brightness(0) invert(1) drop-shadow(0 2px 5px rgba(0,0,0,.45)); }
+@media(max-width:680px) {
+  .detail-without-poster .detail-backdrop-content { padding:1rem 1.25rem; }
+  .detail-without-poster .detail-title-with-logo { min-height:76px; }
+  .detail-without-poster .detail-title-logo { height:76px; max-width:280px; max-height:76px; }
+}
+/* 4.8.3 — Bandeau Cinéma uniquement. Corps de fiche et synopsis inchangés. */
+.detail-cinema .detail-backdrop-gradient {
+  background: linear-gradient(180deg, rgba(12,13,17,.08) 0%, rgba(12,13,17,.12) 24%, rgba(19,21,27,.48) 52%, rgba(19,21,27,.92) 83%, #13151b 100%),
+    linear-gradient(rgba(19,21,27,calc(var(--detail-p, 0) * .85)), rgba(19,21,27,calc(var(--detail-p, 0) * .85)));
+}
+.detail-modal.detail-cinema .detail-backdrop-content { padding: 1.35rem 1.5rem 1.1rem; gap:1.25rem; }
+.detail-cinema.detail-without-poster .detail-backdrop-info {
+  display:flex; flex-wrap:wrap; align-items:center; column-gap:1rem; row-gap:.7rem;
+}
+.detail-cinema.detail-without-poster .detail-title { flex:0 0 100%; margin:0 0 .35rem; text-align:left; text-wrap:pretty; }
+.detail-cinema.detail-without-poster .detail-title-with-logo { min-height:100px; }
+.detail-cinema.detail-without-poster .detail-title-logo { height:100px; max-width:360px; max-height:100px; object-position:left bottom; }
+.detail-cinema.detail-without-poster .detail-rating { margin:0; flex:0 0 auto; }
+.detail-cinema.detail-without-poster .detail-badges { margin:0; flex:1 1 220px; }
+.detail-cinema.detail-without-poster .reading-progress { flex:0 0 100%; margin:0; }
+.detail-cinema .detail-backdrop-content .badge { border:1px solid currentColor;}
+.detail-cinema .detail-backdrop-content .detail-badges { gap:.5rem; }
+.detail-cinema:not(.detail-without-poster) .detail-backdrop-info { padding-bottom:.2rem; }
+.detail-cinema:not(.detail-without-poster) .detail-title { margin-bottom:.6rem; }
+@media(max-width:680px) {
+  .detail-modal.detail-cinema .detail-backdrop-content { padding:1rem 1.25rem; gap:1rem; }
+  .detail-cinema.detail-without-poster .detail-title-with-logo { min-height:64px; }
+  .detail-cinema.detail-without-poster .detail-title-logo { height:64px; max-width:220px; max-height:64px; }
+  .detail-cinema.detail-without-poster .detail-backdrop-info { column-gap:.85rem; row-gap:.6rem; }
+  .detail-cinema.detail-without-poster .detail-badges { flex-basis:180px; }
+}
+/* Continuité réelle : l'aura passe SOUS le voile, sa couleur ne coupe plus le bas. */
+.detail-modal.detail-cinema .detail-backdrop::after { z-index:0; }
+.detail-modal.detail-cinema .detail-backdrop-gradient {
+  z-index:1;}
+.detail-modal.detail-cinema[data-cover-accent="dominant"] .detail-body {
+  background-image:linear-gradient(var(--bg-2) 0px,transparent 110px),radial-gradient(85% 340px at 14% 0%,color-mix(in srgb,var(--cover-ambient,var(--accent)) 10%,transparent),transparent 80%);
+}
+.detail-modal.detail-cinema .detail-backdrop-content { padding-bottom:1rem; }
+.detail-cinema .detail-header-meta { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1rem; width:100%; margin-top:.5rem; }
+.detail-cinema .detail-header-meta .detail-rating { margin:0; flex:0 0 auto; }
+.detail-cinema .detail-header-meta .detail-badges { margin:0; flex:1 1 170px; }
+.detail-cinema.detail-without-poster .detail-title { margin-bottom:.8rem; }
+.detail-cinema .detail-backdrop-content .badge { border-color:transparent; background:rgba(19,21,27,.32); }
+/* Voile : l'image reste visible, le fondu ne commence qu'à mi-hauteur. */
+.detail-modal.detail-cinema .detail-backdrop-gradient {
+  background:
+    linear-gradient(180deg, rgba(19,21,27,0) 0%, rgba(19,21,27,0) 46%, rgba(19,21,27,.5) 70%, rgba(19,21,27,.86) 88%, var(--bg-2) 100%),
+    linear-gradient(rgba(19,21,27,calc(var(--detail-p,0) * .85)), rgba(19,21,27,calc(var(--detail-p,0) * .85)));
+}
+.detail-cinema .detail-backdrop-content .detail-title { text-shadow: 0 2px 14px rgba(0,0,0,.7), 0 0 2px rgba(0,0,0,.5); }
+/* Repères : une ligne sous le titre ou le logo. */
+.detail-backdrop-info .detail-hero-facts {
+  flex: 0 0 100%;
+  margin: -.2rem 0 .15rem;
+  color: var(--text-2);
+  font-size: var(--type-body);
+  line-height: 1.4;
+  text-shadow: 0 1px 8px rgba(0,0,0,.7);
+}
+.detail-backdrop-info .detail-hero-facts:empty { display: none; }
+.detail-hero-facts .detail-sep { color: var(--text-3); }
+/* Notes externes : design d'origine, sur la même ligne que les étiquettes, calées à droite. */
+.detail-hero-ratings.detail-external-section { display: flex; margin: 0 0 0 auto; }
+.detail-hero-ratings:empty { display: none; }
+.detail-hero-ratings .detail-external-rating { background: rgba(19,21,27,.35); }
+@media (max-width: 680px) {
+  .detail-cinema .detail-header-meta { gap: .45rem; container-type: inline-size; }
+  .detail-cinema .detail-header-meta .detail-badges { flex: 0 1 auto; gap: .3rem; }
+  .detail-cinema .detail-header-meta .detail-hero-ratings { flex: 0 0 auto; margin: 0 0 0 auto; }
+  .detail-hero-ratings .detail-external-rating { gap: .35rem; padding-right: .55rem; }
+}
+/* Genres : puces, comme le casting. */
+.detail-genres { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 .95rem; }
+.detail-genres .detail-chip {
+  border-color: transparent;
+  background: var(--fiche-chip-bg);
+  color: var(--fiche-chip);
+  padding: .3rem .75rem;
+}
+.detail-genres .detail-chip > span { color: inherit; font-size: inherit; }
+.detail-genres .detail-chip:hover { color: var(--accent-2); }
+@media (min-width: 681px) {
+  .detail-modal .detail-footer-actions { flex: 1 1 auto; }
+}
+.detail-facts.detail-isbn { margin: 0 0 .9rem; font-size: var(--type-label); }
+/* Hauteur de la bannière : UNE seule valeur, lue par .detail-backdrop (style.css).
+   Le repli au scroll la remplace par --detail-h (bindDetailScroll), inchangé. */
+.detail-modal { --detail-hero-h: 380px; }
+@media (min-width: 681px) {
+  .detail-modal { --detail-hero-h: 460px; }
+}
+/* 4.9.7 — Une seule échelle pour les repères du bandeau (sans toucher au corps). */
+.detail-modal.detail-cinema {
+  --hero-meta-size: .8125rem;
+  --hero-meta-weight: 500;
+  --hero-meta-height: 28px;
+  --hero-row-gap: .25rem;
+}
+.detail-modal.detail-cinema .detail-backdrop-info {
+  display:flex; flex-direction:column; align-items:stretch;
+  gap:var(--hero-row-gap); min-width:0;
+}
+.detail-modal.detail-cinema .detail-backdrop-info > .detail-title {
+  flex:0 0 auto; margin:0 0 1rem;
+}
+.detail-modal.detail-cinema .detail-backdrop-info > :is(.detail-hero-facts,.reading-progress,.detail-header-meta) {
+  flex:0 0 auto; margin:0; min-height:var(--hero-meta-height);
+  font-family:var(--font-body); font-size:var(--hero-meta-size);
+  font-weight:var(--hero-meta-weight); line-height:1.4; letter-spacing:0;
+  font-variant-numeric:tabular-nums;
+}
+.detail-modal.detail-cinema .detail-backdrop-info > .detail-hero-facts { padding-block:4px; }
+.detail-modal.detail-cinema .detail-header-meta { gap:.35rem .5rem; align-items:center; }
+.detail-modal.detail-cinema .detail-header-meta .detail-badges {
+  flex:1 1 auto; min-width:0; gap:.35rem; align-items:center;
+}
+.detail-modal.detail-cinema .detail-header-meta :is(.rating-score,.rating-unrated,.badge,.detail-repeat,.detail-repeat strong,.detail-external-rating,.detail-external-rating strong,.detail-external-rating small) {
+  font-family:var(--font-body); font-size:var(--hero-meta-size);
+  font-weight:var(--hero-meta-weight); line-height:1.4; letter-spacing:0;
+  font-variant-numeric:tabular-nums;
+}
+.detail-modal.detail-cinema .detail-header-meta :is(.detail-rating,.rating-score,.rating-unrated,.badge,.detail-fav,.detail-repeat,.detail-external-rating) {
+  box-sizing:border-box; min-height:var(--hero-meta-height); align-items:center;
+}
+.detail-modal.detail-cinema .detail-header-meta :is(.rating-score,.rating-unrated,.detail-fav) { display:inline-flex; }
+.detail-modal.detail-cinema .detail-header-meta .badge { padding:0 .4rem; border:0; gap:.3rem; }
+.detail-modal.detail-cinema .detail-header-meta .detail-fav { justify-content:center; font-size:16px; line-height:1; min-width:20px; }
+.detail-modal.detail-cinema .detail-header-meta .detail-repeat { gap:.25rem; }
+.detail-modal.detail-cinema .detail-header-meta :is(.ui-icon,.icon-repeat) { width:14px; height:14px; flex-shrink:0; stroke-width:1.8; }
+.detail-modal.detail-cinema .detail-header-meta .rating-star { font-size:16px; line-height:1; }
+.detail-modal.detail-cinema .detail-hero-ratings .detail-external-rating {
+  min-height:var(--hero-meta-height); padding:0 .4rem; gap:.35rem;
+  border:0; background:rgba(19,21,27,.32);
+}
+.detail-modal.detail-cinema .detail-hero-ratings .detail-external-logo {
+  height:20px; padding:0 .35rem; font-family:var(--font-body);
+  font-size:.6875rem; font-weight:600; letter-spacing:0; line-height:1;
+}
+.detail-modal.detail-cinema .detail-external-pending { height:var(--hero-meta-height); }
+.detail-modal.detail-cinema .reading-progress { gap:.5rem; align-items:center; }
+.detail-modal.detail-cinema .reading-progress > span:not(.reading-progress-track) { font:inherit; }
+.detail-modal.detail-cinema .reading-progress-track { flex-basis:40px; height:3px; }
+@media(min-width:681px) {
+  .detail-modal.detail-cinema { --hero-meta-size:.875rem; --hero-meta-height:30px; }
+  .detail-modal.detail-cinema .detail-backdrop-info > .detail-title { margin-bottom:1.25rem; }
+}
+/* Correctif : la note personnelle ne doit pas être isolée par flex-wrap. */
+.detail-modal.detail-cinema .detail-header-meta { flex-wrap:nowrap; }
+.detail-modal.detail-cinema .detail-header-meta > .detail-rating { flex:0 0 auto; }
+.detail-modal.detail-cinema .detail-header-meta > .detail-badges { flex:1 1 0; min-width:0; }
+@media(max-width:680px) {
+  .detail-modal.detail-cinema .detail-header-meta { column-gap:.35rem; }
+  .detail-modal.detail-cinema .detail-header-meta > .detail-badges { gap:.25rem; }
+  .detail-modal.detail-cinema .detail-header-meta .badge { padding-inline:.2rem; }
+}
+/* Note personnelle mise en valeur ; les notes externes gardent leur graisse. */
+.detail-modal.detail-cinema .detail-header-meta .detail-rating .rating-score { font-weight:700; }
+/* Collections : mêmes titres et typographies que les autres sections des fiches. */
+.detail-collection-heading { font-size: var(--type-label); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3); margin-bottom: .55rem; }
+.detail-collection-heading span { font-size: inherit; font-weight: inherit; letter-spacing: inherit; text-transform: none; }
+.detail-collection-name { font-size: var(--type-label); line-height: 1.4; }
+.detail-collection-item small { font-size: var(--type-label); }
+@media (max-width: 680px) {
+  .detail-modal.is-note-editing { --detail-compact-h: 56px; }
+  .detail-modal.is-note-editing .detail-backdrop {
+    height: var(--detail-compact-h) !important;
+    transition: height var(--motion-layout, 360ms) var(--ease-interface);
+  }
+  .detail-modal.is-note-editing .detail-body {
+    padding-top: calc(var(--detail-compact-h) + .5rem) !important;
+  }
+  .detail-modal.is-note-editing .modal-footer { display: none; }
+  .detail-modal.is-note-editing .detail-note-slot { scroll-margin-top: .5rem; }
+  .detail-modal.is-note-editing .detail-note-input {
+    min-height: 7rem;
+    max-height: 40vh;
+    font-size: 16px;
+    -webkit-appearance: none;
+    -webkit-user-select: text;
+    user-select: text;
+    touch-action: auto;
+  }
+}
+
+/* ══ Issu de styles/interactions.css ══ */
+/* Une zone de lecture permet aussi aux grandes fiches desktop de défiler
+   jusqu'au synopsis. Voir moins restitue immédiatement la hauteur naturelle. */
+.detail-synopsis-section:has(.detail-synopsis-wrap.expanded) {
+  min-height: var(--synopsis-reading-height, 0px);
+  flex-shrink: 0;
+}
+/* La hauteur de section inclut le texte et sa zone de lecture ; un deuxième
+   mouvement du clip provoquerait une mesure intermédiaire et un saut final. */
+[data-height-changing] .detail-synopsis-clip { transition: none !important; }
+.detail-synopsis-clip { transition: max-height var(--motion-state) var(--ease-interface); }
+/* Les dimensions des couvertures sont réservées avant le téléchargement. */
+:is(.card-cover, .activity-cover, .detail-poster, .metadata-media-cover) { object-fit: cover; aspect-ratio: 2 / 3; }
+.detail-modal {
+  --accent: #aaaaaa;
+  --accent-2: #cccccc;
+  --accent-glow: rgba(128,128,128,.16);
+  transition: --accent var(--motion-dialog) var(--ease-interface),
+    --accent-2 var(--motion-dialog) var(--ease-interface),
+    --accent-glow var(--motion-dialog) var(--ease-interface),
+    --cover-ambient var(--motion-dialog) var(--ease-interface),
+    --cover-ambient-soft var(--motion-dialog) var(--ease-interface),
+    box-shadow var(--motion-dialog) var(--ease-interface);
+}
+.detail-modal[data-cover-accent="dominant"] .detail-backdrop::after {
+  animation: ambientSoftIn var(--motion-dialog) var(--ease-interface) both;
+}
+@media (max-width: 680px) {
+  .modal-overlay:not(.is-closing):not(.is-restoring-view):not(.is-modal-replacement):not(.is-swipe-settled) .detail-modal {
+    animation: detailSheetIn var(--motion-dialog) var(--ease-interface) both;
+  }
+  .modal-overlay.is-closing:not(.is-swipe-dismiss) .detail-modal { animation-name: detailSheetOut; }
+}
+@keyframes detailSheetIn{ from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes detailSheetOut{
+  from { opacity: var(--close-sheet-opacity, 1); transform: var(--close-transform, none); }
+  to { opacity: 0; transform: translateY(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .detail-modal { transition: none; }
+  .detail-modal[data-cover-accent="dominant"] .detail-backdrop::after { animation: none; opacity: 1; }
+}
+.detail-title { font-family: var(--font-body); }
+.detail-block-in { animation-duration: var(--motion-layout); }
+/* Un fondu pur pour les informations, jamais de glissement de texte. */
+.detail-backdrop-info, .detail-block-in, .detail-synopsis-arriving, .detail-info-arriving,
+.detail-modal:not([data-dialog-changing]) .detail-body {
+  animation: softContentIn var(--motion-content) var(--ease-fade) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .detail-backdrop-info, .detail-block-in, .detail-synopsis-arriving, .detail-info-arriving,
+  .detail-modal .detail-body, .detail-synopsis-leaving { animation: none; }
+}
+/* Le chargement ne doit pas ancrer le scroll sur une note qui se déplace. */
+.detail-body { overflow-anchor: none; scrollbar-gutter: stable; }
+.detail-enrichment { display: flex; flex-direction: column; gap: .75rem; flex: 0 0 auto; min-width: 0; }
+.detail-enrichment[data-height-changing] { overflow: clip; }
+.detail-load-status { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; color: var(--text-3); font-size: var(--type-label); line-height: 1.6; }
+.detail-enrichment > * { flex-shrink: 0; }
+/* Le séquençage est porté par les blocs, sans double fondu sur leur parent. */
+.detail-modal[data-detail-stagger] .detail-body,
+.detail-modal[data-detail-stagger] .detail-backdrop-info { animation: none; }
+.detail-info-slot[data-height-changing] { overflow: clip; }
+/* Le retour d’édition conserve le redimensionnement, sans rejouer l’entrée du contenu. */
+.detail-modal[data-detail-restored] :is(.detail-backdrop-info,.detail-block-in,.detail-synopsis-arriving,.detail-info-arriving,.detail-body) { animation:none; }
+
+/* ══ Finitions d'audit (5.1.6) ══════════════════════════════ */
+
+/* Titre sans logo : le texte se pose en bas de la zone réservée au logo,
+   comme le logo lui-même (object-position: left bottom), au lieu de flotter au milieu. */
+.detail-cinema.detail-without-poster .detail-title-with-logo { align-items: flex-end; }
+
+/* Zones tactiles d'au moins ~40 px, sans changer la mise en page :
+   la zone cliquable déborde du texte, le rendu reste identique. */
+.detail-synopsis-toggle, .detail-link { position: relative; }
+.detail-synopsis-toggle::after { content: ""; position: absolute; inset: -14px -16px -14px -8px; }
+.detail-link::after { content: ""; position: absolute; inset: -6px -4px; }

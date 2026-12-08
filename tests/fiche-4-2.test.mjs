@@ -20,7 +20,7 @@ test("la fiche n'a plus d'actions rapides : consulter d'un côté, gérer dans M
 test("le badge de statut s'affiche aussi pour le propriétaire, sans être un bouton", () => {
   const detail = read("../features/media-detail.js");
   assert.match(detail, /: e\.status\s*\?\s*`<span class="badge badge-\$\{e\.status\}" id="detail-status-/);
-  assert.match(read("../styles/finesse.css"), /\.detail-modal \.detail-badges \.badge \{ cursor: default; pointer-events: none; \}/);
+  assert.match(read("../styles/finesse.css") + read("../styles/fiche.css"), /\.detail-modal \.detail-badges \.badge \{ cursor: default; pointer-events: none; \}/);
 });
 
 test("la fiche est minimaliste : repères, crédits en liens, casting qui défile, notes, historique", () => {
@@ -36,7 +36,7 @@ test("la fiche est minimaliste : repères, crédits en liens, casting qui défil
   // L'historique personnel n'apparaît pas sur les fiches partagées.
   assert.match(detail, /function renderDetailHistoryHTML\(e, options = \{\}\) \{[\s\S]+if \(options\.readOnly\) return ""[\s\S]+detail-history/);
   // Logo coloré par source.
-  const css = read("../styles/finesse.css");
+  const css = read("../styles/finesse.css") + read("../styles/fiche.css");
   assert.match(css, /\.detail-external-logo\.is-tmdb/);
   assert.match(css, /\.detail-external-logo\.is-igdb/);
 });
@@ -47,7 +47,7 @@ test("les repères affichent toujours l'année seule, séparée par des points v
   assert.match(facts, /Number\(e\.release_year\)/);
   assert.match(facts, /e\.release_date/);       // repli : année de la date de sortie
   assert.doesNotMatch(facts, /formatReleaseDate/); // jamais la date complète
-  assert.match(read("../styles/finesse.css"), /\.detail-sep \{ color: var\(--fiche-muted\)/);
+  assert.match(read("../styles/finesse.css") + read("../styles/fiche.css"), /\.detail-sep \{ color: var\(--fiche-muted\)/);
   // L'année manquante est complétée à l'ouverture (TMDb, IGDB, Open Library).
   assert.ok(DETAIL_ENRICHMENT_FIELDS.includes("release_year"));
 });

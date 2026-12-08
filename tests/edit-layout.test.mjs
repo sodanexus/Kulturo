@@ -26,7 +26,7 @@ test("Modifier : Mon avis précède les étoiles, avec le libellé standard", ()
 
 test("Modifier : Supprimer garde son action mais devient un lien à gauche du pied", () => {
   assert.match(app, /btn-danger btn-sm edit-delete-link" \$\{uiAction\("deleteEntry", \[entry\.id\]\)\}/);
-  assert.match(read("../styles/finesse.css"), /\.edit-delete-link \{\s*margin-right: auto;/);
+  assert.match(read("../styles/finesse.css") + read("../styles/fiche.css"), /\.edit-delete-link \{\s*margin-right: auto;/);
 });
 
 test("Modifier : sur mobile le focus initial ne tombe pas sur le sélecteur", () => {

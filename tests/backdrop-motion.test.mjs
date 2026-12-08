@@ -21,7 +21,7 @@ test("la bannière vivante respecte les garde-fous", () => {
   assert.match(module, /saveData/);
   assert.match(module, /IntersectionObserver/);
   assert.match(module, /visibilitychange/);
-  const css = read("../styles/finesse.css");
+  const css = read("../styles/finesse.css") + read("../styles/fiche.css");
   assert.match(css, /@keyframes backdropDrift/);
   assert.match(css, /prefers-reduced-motion: reduce\) \{\s*\.detail-backdrop-layer\.is-current/);
 });
@@ -43,5 +43,5 @@ test("les jeux ont leur bannière : proxy, API et fiche", () => {
 });
 
 test("la jaquette floutée reste sous l'image sortante pendant le fondu", () => {
-  assert.match(read("../styles/finesse.css"), /\.detail-backdrop\.has-show\.has-fallback::before \{ z-index: -2; \}/);
+  assert.match(read("../styles/finesse.css") + read("../styles/fiche.css"), /\.detail-backdrop\.has-show\.has-fallback::before \{ z-index: -2; \}/);
 });

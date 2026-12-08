@@ -1875,8 +1875,8 @@ function cardHTML(e, i = 0) {
   const responsiveCover = cover.srcset ? `srcset="${esc(cover.srcset)}" sizes="${LIBRARY_COVER_SIZES}"` : "";
   const coverHTML = coverUrl
     ? `<img class="card-cover fade-image" data-fade-image data-image-fallback="flex" src="${esc(coverUrl)}" ${responsiveCover} alt="${esc(e.title)}" loading="lazy" decoding="async">
-       <div class="card-cover-placeholder" style="display:none">${iconMedia(e.media_type, e.subtype)}</div>`
-    : `<div class="card-cover-placeholder">${iconMedia(e.media_type, e.subtype)}</div>`;
+       <div class="card-cover-placeholder has-title" style="display:none">${iconMedia(e.media_type, e.subtype)}<span class="card-cover-title" aria-hidden="true">${esc(e.title)}</span></div>`
+    : `<div class="card-cover-placeholder has-title">${iconMedia(e.media_type, e.subtype)}<span class="card-cover-title" aria-hidden="true">${esc(e.title)}</span></div>`;
 
   const isPerfect = e.rating === 10;
   const statusClass = { wishlist: "is-wishlist", playing: "is-playing", dropped: "is-dropped" }[e.status] || "";

@@ -57,15 +57,14 @@ body { background-color: var(--system-bar-color); }
   min-height: var(--control-height);
   border-radius: var(--control-radius);
 }
-.btn-icon-only,
-.detail-delete-action {
+.btn-icon-only {
   width: var(--control-height);
   min-width: var(--control-height);
   height: var(--control-height);
   min-height: var(--control-height);
   border-radius: var(--control-radius);
 }
-.detail-delete-action { flex-basis: var(--control-height); }
+
 .sidebar-add-btn { border-radius: var(--control-radius); }
 
 /* Un segment est toujours un panneau 14px contenant des boutons 9px.
@@ -124,7 +123,6 @@ body { background-color: var(--system-bar-color); }
 .profile-top-cover,
 .profile-backup-panel,
 
-
 /* États communs ------------------------------------------------ */
 .ui-state {
   grid-column: 1 / -1;
@@ -169,7 +167,7 @@ body { background-color: var(--system-bar-color); }
 }
 .modal-overlay.is-modal-replacement,
 .modal-overlay.is-modal-replacement .modal { animation: none; }
-.is-restoring-view .detail-synopsis-clip { transition: none; }
+
 .upcoming-loading { min-width: 0; }
 @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
 .ui-state-error .empty-icon {
@@ -183,21 +181,6 @@ body { background-color: var(--system-bar-color); }
   transition: opacity var(--motion-content) var(--ease-fade) !important;
 }
 .fade-image.is-loaded { opacity: 1; }
-
-/* La fiche réserve sa géométrie finale avant le départ de la jaquette.
-   Les enrichissements grandissent dans le corps défilable sans déplacer le
-   panneau centré, ce qui stabilise la destination sur iPad et desktop. */
-.detail-modal {
-  height: min(760px, calc(100dvh - 2rem - var(--safe-top) - var(--safe-bottom)));
-  max-height: min(760px, calc(100dvh - 2rem - var(--safe-top) - var(--safe-bottom)));
-  contain: layout paint;
-}
-.detail-modal .detail-body {
-  flex: 1;
-  min-height: 0;
-  max-height: none;
-  overscroll-behavior: contain;
-}
 
 @media (max-width: 680px) {
   .detail-modal {
@@ -437,8 +420,6 @@ body { background-color: var(--system-bar-color); }
   .upcoming-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
 }
 
-
-
 @media (max-width: 680px) {
   .upcoming-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
   .upcoming-months { gap: 1rem; }
@@ -514,38 +495,6 @@ body { background-color: var(--system-bar-color); }
 
 /* Accent de jaquette : si une image refuse l'analyse CORS, la fiche revient
    à l'or Kulturo. Elle ne reprend plus une couleur artificielle liée au type. */
-
-/* Enrichissement local des fiches ---------------------------- */
-.detail-synopsis-empty {
-  margin: 0;
-  color: var(--text-3);
-  font-family: var(--font-body);
-  font-size: var(--type-body);
-  font-style: italic;
-  line-height: 1.6;
-}
-.detail-info-content {
-  display: flex;
-  flex-direction: column;
-  gap: .75rem;
-}
-.detail-info-content:empty { display: none; }
-.detail-info-slot.is-transitioning { display: grid; }
-.detail-info-slot.is-transitioning > .detail-info-content { grid-area: 1 / 1; }
-.detail-info-skeleton {
-  display: grid;
-  gap: .45rem;
-  padding: .15rem 0;
-}
-.detail-info-skeleton i {
-  width: 72%;
-  height: 10px;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, var(--bg-3), var(--bg-4), var(--bg-3));
-  background-size: 220% 100%;
-  animation: detailSynopsisShimmer var(--motion-shimmer) ease-in-out infinite;
-}
-.detail-info-skeleton i + i { width: 51%; }
 
 /* Journal temporel ------------------------------------------- */
 #page-journal .journal-sticky-controls {

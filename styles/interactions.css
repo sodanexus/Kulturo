@@ -122,13 +122,6 @@ select { transition: background-color var(--motion-state), border-color var(--mo
   }
 }
 
-/* Une zone de lecture permet aussi aux grandes fiches desktop de défiler
-   jusqu'au synopsis. Voir moins restitue immédiatement la hauteur naturelle. */
-.detail-synopsis-section:has(.detail-synopsis-wrap.expanded) {
-  min-height: var(--synopsis-reading-height, 0px);
-  flex-shrink: 0;
-}
-
 /* Des courbes qui démarrent vite : une animation qui part de vitesse nulle
    (ease-in-out) paraît en retard. Entrées et états en décélération franche,
    fondus en courbe standard, longues entrées en « expo ». Aucun rebond. */
@@ -160,15 +153,11 @@ select { transition: background-color var(--motion-state), border-color var(--mo
   from { opacity: var(--close-sheet-opacity, 1); transform: var(--close-transform, none); }
   to { opacity: 0; transform: translateY(40px); }
 }
-/* La hauteur de section inclut le texte et sa zone de lecture ; un deuxième
-   mouvement du clip provoquerait une mesure intermédiaire et un saut final. */
-[data-height-changing] .detail-synopsis-clip { transition: none !important; }
-.detail-synopsis-clip { transition: max-height var(--motion-state) var(--ease-interface); }
+
 .journal-event-group-expand { transition-duration: var(--motion-layout); transition-timing-function: var(--ease-interface); }
 .journal-panel-enter .activity-date-group,
 .upcoming-month-section, #cards-grid.filter-transition { animation: none; }
-/* Les dimensions des couvertures sont réservées avant le téléchargement. */
-:is(.card-cover, .activity-cover, .detail-poster, .metadata-media-cover) { object-fit: cover; aspect-ratio: 2 / 3; }
+
 @media (prefers-reduced-motion: reduce) {
   .detail-synopsis-clip, .journal-event-group-expand { transition: none; }
 }
@@ -178,36 +167,8 @@ select { transition: background-color var(--motion-state), border-color var(--mo
 /* L'affiche est déjà à sa place ; seule la fiche porte le mouvement. */
 @property --cover-ambient { syntax: "<color>"; inherits: true; initial-value: #333333; }
 @property --cover-ambient-soft { syntax: "<color>"; inherits: true; initial-value: #555555; }
-.detail-modal {
-  --accent: #aaaaaa;
-  --accent-2: #cccccc;
-  --accent-glow: rgba(128,128,128,.16);
-  transition: --accent var(--motion-dialog) var(--ease-interface),
-    --accent-2 var(--motion-dialog) var(--ease-interface),
-    --accent-glow var(--motion-dialog) var(--ease-interface),
-    --cover-ambient var(--motion-dialog) var(--ease-interface),
-    --cover-ambient-soft var(--motion-dialog) var(--ease-interface),
-    box-shadow var(--motion-dialog) var(--ease-interface);
-}
-.detail-modal[data-cover-accent="dominant"] .detail-backdrop::after {
-  animation: ambientSoftIn var(--motion-dialog) var(--ease-interface) both;
-}
+
 @keyframes ambientSoftIn { from { opacity: 0; } to { opacity: 1; } }
-@media (max-width: 680px) {
-  .modal-overlay:not(.is-closing):not(.is-restoring-view):not(.is-modal-replacement):not(.is-swipe-settled) .detail-modal {
-    animation: detailSheetIn var(--motion-dialog) var(--ease-interface) both;
-  }
-  .modal-overlay.is-closing:not(.is-swipe-dismiss) .detail-modal { animation-name: detailSheetOut; }
-}
-@keyframes detailSheetIn { from { transform: translateY(100%); } to { transform: translateY(0); } }
-@keyframes detailSheetOut {
-  from { opacity: var(--close-sheet-opacity, 1); transform: var(--close-transform, none); }
-  to { opacity: 0; transform: translateY(100%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .detail-modal { transition: none; }
-  .detail-modal[data-cover-accent="dominant"] .detail-backdrop::after { animation: none; opacity: 1; }
-}
 
 /* Conserver le même dégradé au repos et au survol : la règle historique
    background au hover supprimait brutalement l'image de fond. */
@@ -232,7 +193,6 @@ select { transition: background-color var(--motion-state), border-color var(--mo
 @keyframes stableSurfaceIn { from { opacity: .7; } to { opacity: 1; } }
 .profile-block-enter { animation-name: stableSurfaceIn; }
 
-.detail-title { font-family: var(--font-body); }
 input::placeholder, textarea::placeholder { color: var(--text-3); opacity: 1; }
 
 /* Les apparitions sont locales : les cartes déjà visibles restent immobiles. */
@@ -240,7 +200,7 @@ input::placeholder, textarea::placeholder { color: var(--text-3); opacity: 1; }
   animation: gentleItemIn var(--motion-layout) var(--ease-interface) both;
 }
 .api-result-item { animation: gentleItemIn var(--motion-content) var(--ease-interface) both; }
-.detail-block-in { animation-duration: var(--motion-layout); }
+
 @keyframes gentleItemIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -251,38 +211,12 @@ input::placeholder, textarea::placeholder { color: var(--text-3); opacity: 1; }
   .media-card.is-locally-added, .media-card.card-enter, .api-result-item, .detail-block-in { animation: none; }
 }
 
-/* Un fondu pur pour les informations, jamais de glissement de texte. */
-.detail-backdrop-info, .detail-block-in, .detail-synopsis-arriving, .detail-info-arriving,
-.detail-modal:not([data-dialog-changing]) .detail-body {
-  animation: softContentIn var(--motion-content) var(--ease-fade) both;
-}
 @keyframes softContentIn { from { opacity: 0; } to { opacity: 1; } }
 /* Les poignées, le balayage et les boutons Annuler restent disponibles. */
 @media (max-width: 680px) {
   :is(.modal-header, .wz-header, .metadata-sheet-header) .btn-icon[aria-label="Fermer"],
   .detail-close-btn, #confirm-close { display: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .detail-backdrop-info, .detail-block-in, .detail-synopsis-arriving, .detail-info-arriving,
-  .detail-modal .detail-body, .detail-synopsis-leaving { animation: none; }
-}
-
-/* Le chargement ne doit pas ancrer le scroll sur une note qui se déplace. */
-.detail-body { overflow-anchor: none; scrollbar-gutter: stable; }
-.detail-enrichment { display: flex; flex-direction: column; gap: .75rem; flex: 0 0 auto; min-width: 0; }
-.detail-enrichment[data-height-changing] { overflow: clip; }
-
-.detail-load-status { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; color: var(--text-3); font-size: var(--type-label); line-height: 1.6; }
-
-.detail-enrichment > * { flex-shrink: 0; }
-
-/* Le séquençage est porté par les blocs, sans double fondu sur leur parent. */
-.detail-modal[data-detail-stagger] .detail-body,
-.detail-modal[data-detail-stagger] .detail-backdrop-info { animation: none; }
-.detail-info-slot[data-height-changing] { overflow: clip; }
-
-/* Le retour d’édition conserve le redimensionnement, sans rejouer l’entrée du contenu. */
-.detail-modal[data-detail-restored] :is(.detail-backdrop-info,.detail-block-in,.detail-synopsis-arriving,.detail-info-arriving,.detail-body) { animation:none; }
 
 /* Défilement progressif ; secours clavier sans pagination de la collection. */
 .library-more { display: flex; justify-content: center; padding: 1rem 0; }

@@ -76,7 +76,6 @@
 @media (max-width: 680px) {
   .wz-manual-types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .modal-type-tab { flex-basis: calc(50% - .5rem); }
-  .detail-footer-actions { flex-wrap: wrap; }
 }
 
 /* ============================================================

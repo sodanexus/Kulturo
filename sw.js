@@ -32,6 +32,7 @@ const STATIC_ASSET_PATHS = [
   "styles/finesse.css",
   "styles/interactions.css",
   "styles/navigation.css",
+  "styles/fiche.css",
   "features/add-flow.js",
   "features/app-route.js",
   "features/async-gate.js",

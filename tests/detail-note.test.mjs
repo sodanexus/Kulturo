@@ -42,7 +42,7 @@ test("les notes personnelles restent hors du fil communautaire et du partage", (
 });
 
 test("le champ de saisie évite le zoom iOS et ne passe jamais sous la barre d'actions", () => {
-  const css = read("styles/finesse.css");
+  const css = read("styles/finesse.css") + read("styles/fiche.css");
   assert.match(css, /\.detail-note-input \{[^}]*font-size: 16px/);
   assert.match(css, /scroll-margin-bottom/);
   // Texte en italique dans une bulle ; filet dégradé avant le commentaire.
@@ -56,7 +56,7 @@ test("le champ de saisie évite le zoom iOS et ne passe jamais sous la barre d'a
 
 
 test("la bulle avec ou sans commentaire garde les mêmes arrondis et la pointe en haut", () => {
-  const css = read("styles/finesse.css");
+  const css = read("styles/finesse.css") + read("styles/fiche.css");
   assert.match(css, /\.detail-note-bubble\s*\{[^}]*border-radius:\s*15px;/s);
   assert.match(css, /\.detail-note-add\s*\{[^}]*border-radius:\s*15px;/s);
   assert.match(css, /\.detail-note-add::before\s*\{[^}]*top:\s*-5px/s);

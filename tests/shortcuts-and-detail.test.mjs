@@ -34,7 +34,7 @@ test("l'ajout par raccourci est ponctuel : l'URL reconstruite ne le contient jam
 });
 
 test("la barre compacte de la fiche garde l'or de la note et montre cœur et revisionnage", () => {
-  const css = read("../styles/finesse.css");
+  const css = read("../styles/finesse.css") + read("../styles/fiche.css");
   const rating = css.match(/\.detail-compact-rating \{[^}]+\}/)[0];
   assert.match(rating, /color: var\(--brand-gold\)/);
   assert.doesNotMatch(rating, /var\(--accent\)/);
@@ -49,7 +49,7 @@ test("le cœur de la fiche pop à l'ouverture comme l'étoile, sauf en mouvement
   const source = read("../features/media-detail.js");
   assert.match(source, /if \(!options\.restoreView\) popFavoriteHeart\(root\.querySelector\(`#detail-fav-/);
   assert.match(source, /function popFavoriteHeart\(el, delay = 0\)\s*\{\s*if \(!el \|\| !el\.classList\.contains\("is-active"\) \|\| prefersReducedMotion\(\)\) return;/);
-  const css = read("../styles/finesse.css");
+  const css = read("../styles/finesse.css") + read("../styles/fiche.css");
   assert.match(css, /@keyframes favHeartPop/);
   assert.match(css, /\.detail-fav\.is-fav-pop \{[^}]*favHeartPop[^}]*both/);
   const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce) {\n  .detail-fav.is-fav-pop"));

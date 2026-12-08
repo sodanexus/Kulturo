@@ -68,3 +68,13 @@ Le champ privé « Mon mot » devient « Commentaire ». Il est déplacé en fin
 - **Nettoyage :** imports inutilisés retirés (`revealSurface` dans `app.js`, `OpenLibrary` et `CreatorCatalogWorks` dans `media-detail.js`) ; titre de ce fichier mis à jour.
 
 Validation : 322 tests Node, typecheck et contrôle de version. Parcours navigateur du projet : 18 réussis, 1 échec identique à la 5.1.6 non modifiée (Profil, histogramme : `AbortError: Transition was skipped`, rejet non observé de `transition.ready` dans `runViewTransition`).
+
+## Fiche : un seul fichier CSS, et corrections de l’audit (après 5.1.6)
+
+- **`styles/fiche.css` (nouveau, chargé en dernier)** : les 382 règles `.detail-*` qui vivaient dans 7 fichiers (`style.css`, `finesse.css`, `enhancements.css`, `interactions.css`, `mobile-polish.css`, `design-system-v4.css`) y sont regroupées, dans leur ordre d’origine. Cinq règles dont l’ordre compte face à des règles génériques (`.detail-close-btn`, `.detail-ext-link`, `.detail-modal` mobile, `.detail-modal .modal-footer::before`, `.detail-footer-actions > .btn-primary`) sont restées à leur place d’origine : les déplacer changeait le rendu.
+- **Règles mortes retirées** : 31 déclarations réécrites plus loin par une règle de même sélecteur et même contexte, et 12 règles de classes que plus aucun code ne produit (`.detail-delete-action`, `.detail-delete-icon`, `.detail-collection-mark`).
+- **Vérification du regroupement** : 60 états de la fiche (3 largeurs × 4 œuvres : ouverture, synopsis déplié, pastille IGDB retournée, défilement, édition du commentaire), soit 9 101 éléments avec leurs pseudo-éléments, comparés valeur calculée par valeur calculée et position par position, avant et après : aucun écart.
+- **Corrections** : (1) le texte du titre sans logo se pose en bas de la zone réservée au logo (l’écart avec les repères passe d’environ 70 px à 20–24 px) ; (2) zones tactiles élargies pour « Voir plus » et les liens des crédits, sans changer la mise en page ; (3) les cartes de la bibliothèque sans jaquette affichent le titre sous l’icône. Seuls ces éléments changent d’un état à l’autre.
+- Les tests qui lisaient `finesse.css` pour des règles de la fiche lisent maintenant aussi `fiche.css`.
+
+Validation : 322 tests Node, typecheck, contrôle de version (187 fichiers) et parcours navigateur du projet (18 réussis ; l’échec Profil → histogramme est antérieur, voir plus haut).
