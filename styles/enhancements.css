@@ -865,7 +865,14 @@ button.profile-chip:hover { border-color: var(--text-3); }
 .profile-time-legend { display: flex; flex-wrap: wrap; gap: .4rem .9rem; }
 .profile-time-legend button { display: inline-flex; align-items: center; gap: .4rem; padding: 0; border: 0; background: none; color: var(--text-3); font: inherit; font-size: var(--type-caption); cursor: pointer; }
 .profile-time-legend button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
-.profile-time-note { margin: .75rem 0 0; color: var(--text-3); font-size: var(--type-caption); }
+.profile-dashboard-card.profile-time-card { position: relative; overflow: visible; contain: none; content-visibility: visible; }
+.profile-time-card:has(.profile-help:hover, .profile-help [aria-expanded="true"]) { z-index: 5; }
+.profile-time-title { display: flex; align-items: center; gap: .5rem; }
+.profile-help button { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: none; color: var(--text-3); font: 700 var(--type-caption) var(--font-body); cursor: pointer; }
+.profile-help-panel { scroll-margin-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); position: absolute; z-index: 1; top: 100%; left: 0; right: 0; max-width: 24rem; margin-inline: auto; display: none; gap: .4rem; padding: .8rem .9rem; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-2, #fff); color: var(--text-2); font-size: var(--type-caption); line-height: 1.45; box-shadow: 0 10px 28px rgb(0 0 0 / .25); }
+.profile-card-heading:has(.profile-help) { position: relative; }
+.profile-help [aria-expanded="true"] + .profile-help-panel { display: grid; }
+@media (hover: hover) { .profile-help:hover .profile-help-panel { display: grid; } }
 @media (max-width: 560px) { .profile-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Profil : transitions en douceur (période, mois, média) */
