@@ -1830,7 +1830,7 @@ function filterEntries(entries) {
 function ratingScoreHTML(rating, className = "") {
   const value = Number(rating);
   if (!Number.isFinite(value) || value <= 0) return `<span class="rating-unrated">Non noté</span>`;
-  const display = Number.isInteger(value) ? String(value) : value.toFixed(1).replace(/\.0$/, "");
+  const display = Number.isInteger(value) ? String(value) : value.toFixed(1).replace(/\.0$/, "").replace(".", ",");
   const classes = ["rating-score", className, value === 10 ? "is-perfect" : ""].filter(Boolean).join(" ");
   return `<span class="${classes}" aria-label="Note ${display} sur 10">★ ${display}/10</span>`;
 }

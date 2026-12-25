@@ -38,7 +38,7 @@ const CONFIG = {
   // ── App settings ────────────────────────────────────────
   app: {
     name: "Kulturo",
-    version: "5.1.6",
+    version: "5.1.7",
     itemsPerPage: 24,
   },
 };
