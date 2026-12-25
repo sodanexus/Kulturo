@@ -43,7 +43,26 @@ export function createProfileFeature({
   // Un seul gestionnaire par conteneur : les sections peuvent être remplacées
   // lors du rendu des statistiques sans multiplier les écouteurs.
   const animatedAccountContainers = new WeakSet();
+  const helpContainers = new WeakSet();
   const accountTransitions = new WeakMap();
+  // Bulle d’aide : le clic l’épingle, un clic ailleurs ou Échap la referme.
+  // Le survol (ordinateur) est géré en CSS.
+  function enableTimeHelp(container) {
+    if (helpContainers.has(container)) return;
+    helpContainers.add(container);
+    const close = except => container.querySelectorAll('.profile-help button[aria-expanded="true"]')
+      .forEach(button => { if (button !== except) button.setAttribute("aria-expanded", "false"); });
+    document.addEventListener("click", event => {
+      const button = event.target?.closest?.(".profile-help button");
+      if (event.target?.closest?.(".profile-help-panel")) return;
+      close(button);
+      button?.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") !== "true"));
+      // Près du bas de l’écran, faire défiler pour ne pas rester sous la navigation.
+      if (button?.getAttribute("aria-expanded") === "true") button.parentElement.querySelector(".profile-help-panel")?.scrollIntoView({ block: "nearest", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") close(); });
+  }
+
   function enableAccountDisclosure(container) {
     if (animatedAccountContainers.has(container)) return;
     animatedAccountContainers.add(container);
@@ -90,7 +109,7 @@ export function createProfileFeature({
   function profileNumberHTML(key, value, options = {}) {
     const numeric = Number(value) || 0;
     const decimals = Number(options.decimals || 0);
-    const display = numeric.toFixed(decimals);
+    const display = numeric.toFixed(decimals).replace(".", ",");
     return `<span class="profile-animated-number" data-profile-number="${esc(key)}" data-profile-value="${numeric}" data-profile-decimals="${decimals}" data-profile-prefix="${esc(options.prefix || "")}" data-profile-suffix="${esc(options.suffix || "")}">${esc(options.prefix || "")}${display}${esc(options.suffix || "")}</span>`;
   }
 
@@ -103,7 +122,7 @@ export function createProfileFeature({
 
   function setProfileNumberText(element, value) {
     const decimals = Number(element.dataset.profileDecimals || 0);
-    element.textContent = `${element.dataset.profilePrefix || ""}${value.toFixed(decimals)}${element.dataset.profileSuffix || ""}`;
+    element.textContent = `${element.dataset.profilePrefix || ""}${value.toFixed(decimals).replace(".", ",")}${element.dataset.profileSuffix || ""}`;
   }
 
   function tweenProfileNumber(element, from, duration = 700) {
@@ -440,7 +459,13 @@ export function createProfileFeature({
     const timeStackHTML = TIME_MEDIA.map(([key, , color]) => `<i class="${timeAll[key] > 0 ? "" : "is-empty"}" style="flex:${timeAll[key]} 1 0%;background:${color};opacity:${_profileMedia === "all" || _profileMedia === key ? 1 : .25}"></i>`).join("");
     const timeLegendHTML = TIME_MEDIA.map(([key, label, color]) => `
       <button type="button" class="${timeAll[key] > 0 ? "" : "is-empty"}" style="--c:${color}" ${uiAction("openProfileCollection", ["finished", _profileYear, periodMonth, key])}>${label} · ${timeAll[key] > 0 ? formatWatchTime(timeAll[key]) : "—"}</button>`).join("");
-    const timeNote = `Films : durée TMDb · séries : épisodes × durée d’épisode · jeux : durée de jeu estimée par IGDB (si disponible) · livres : pages × cadence du format (roman ≈ 40 p/h, BD ≈ 100 p/h, manga ≈ 150 p/h)${timeAll.missing ? ` · ${timeAll.missing} œuvre${timeAll.missing > 1 ? "s" : ""} sans durée connue exclue${timeAll.missing > 1 ? "s" : ""}` : ""}.`;
+    const timeHelp = [
+      ["Films", "durée TMDb (moyenne si inconnue)"],
+      ["Séries", "épisodes × durée d’un épisode"],
+      ["Jeux", "durée estimée par IGDB, si disponible"],
+      ["Livres", "pages × rythme de lecture : roman ≈ 40 p/h, BD ≈ 100, manga ≈ 150"],
+    ].map(([label, text]) => `<span><b>${label}</b> : ${text}</span>`).join("")
+      + (timeAll.missing ? `<span>${timeAll.missing} œuvre${timeAll.missing > 1 ? "s" : ""} sans durée connue, non comptée${timeAll.missing > 1 ? "s" : ""}.</span>` : "");
     const genreInsights = exploredGenres(scopedEntries, 6);
     const genresHTML = genreInsights.map(item => `<span class="profile-chip">${esc(item.label)}<b>${item.count}</b></span>`).join("");
 
@@ -519,7 +544,7 @@ export function createProfileFeature({
           <div class="profile-kpi is-time">
             <span>Temps passé</span>
             <strong>${timeScoped.total ? profileNumberHTML("time", timeHours, { decimals: timeHours < 10 ? 1 : 0, suffix: " h" }) : "—"}</strong>
-            <small>${timeScoped.total ? (timeHours >= 24 ? `≈ ${(timeHours / 24).toFixed(1).replace(".", ",")} jours` : "temps cumulé") : "aucune durée connue"}</small>
+            <small>${timeScoped.total ? (timeHours >= 24 ? `≈ ${(timeHours / 24).toFixed(1).replace(".", ",")} jour${Number((timeHours / 24).toFixed(1)) >= 2 ? "s" : ""}` : "temps cumulé") : "aucune durée connue"}</small>
           </div>
           <div class="profile-kpi">
             <span>${profileRepeatLabel(_profileMedia)}</span>
@@ -538,11 +563,11 @@ export function createProfileFeature({
 
       <section class="profile-dashboard-card profile-time-card" data-ui-key="profile-time">
         <div class="profile-card-heading">
-          <div><span class="section-eyebrow">Répartition du temps</span><h3>Où est passé votre temps</h3></div>
+          <div><span class="section-eyebrow">Répartition du temps</span><div class="profile-time-title"><h3>Où est passé votre temps</h3><span class="profile-help"><button type="button" aria-label="Comment ce temps est calculé" aria-expanded="false" aria-controls="profile-time-help">?</button><span class="profile-help-panel" id="profile-time-help">${timeHelp}</span></span></div></div>
           <span class="section-count">${timeAll.total ? formatWatchTime(timeAll.total) : ""}</span>
         </div>
         ${timeParts.length
-          ? `<div class="profile-time-stack">${timeStackHTML}</div><div class="profile-time-legend">${timeLegendHTML}</div><p class="profile-time-note">${esc(timeNote)}</p>`
+          ? `<div class="profile-time-stack">${timeStackHTML}</div><div class="profile-time-legend">${timeLegendHTML}</div>`
           : `<div class="profile-inline-empty">Terminez des œuvres avec une durée connue pour voir où va votre temps.</div>`}
       </section>
 
@@ -598,6 +623,7 @@ export function createProfileFeature({
       block.addEventListener("animationend", () => block.classList.remove("profile-block-enter"), { once: true });
     });
     enableAccountDisclosure(container);
+    enableTimeHelp(container);
     prepareProfileReveal(container);
     animateProfileNumbers(container);
     observeProfileReveal();
